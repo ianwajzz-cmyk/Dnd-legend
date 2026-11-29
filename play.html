@@ -2157,5 +2157,5 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 render();
 }
 </script>
-<div id="invbar">ห้อง <b id="invcode"></b><button onclick="navigator.clipboard.writeText(location.origin+'/?w='+window.DND_WORLD).then(()=>{this.textContent='คัดลอกแล้ว'})">คัดลอกลิงก์ชวน</button><button onclick="location.href='/'">ออก</button></div><script>document.getElementById('invcode').textContent=window.DND_WORLD||''</script></body>
+<div id="invbar">ห้อง <b id="invcode"></b><button onclick="navigator.clipboard.writeText(location.origin+'/?w='+window.DND_WORLD).then(()=>{this.textContent='คัดลอกแล้ว'})">คัดลอกลิงก์ชวน</button><button onclick="location.href=location.origin+'/'">ออก</button></div><script>document.getElementById('invcode').textContent=window.DND_WORLD||''</script></body>
 </html>
