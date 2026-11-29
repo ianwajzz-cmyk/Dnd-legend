@@ -1,0 +1,35 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตำนานดันเจี้ยน — เข้าห้อง</title><meta name="theme-color" content="#15110d">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Pridi:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15110d;--panel:#1d1813;--line:#352c23;--hi:#5a4a39;--ink:#ece2cf;--mute:#a39684;--gold:#cfa955;--red:#d0393f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(440px,100%)}h1{font:600 34px/1.2 Pridi,serif;margin:0 0 4px;display:flex;align-items:center;gap:12px}h1 svg{width:34px;height:34px;fill:var(--gold)}
+.sub{color:var(--mute);margin:0 0 24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+h2{font:600 19px Pridi,serif;margin:0 0 10px}label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input{width:100%;background:#110e0b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:12px;font:inherit}input:focus{outline:2px solid var(--gold);border-color:var(--hi)}
+#code,#dcode{text-transform:uppercase;letter-spacing:.3em;font-size:22px;text-align:center}
+button{width:100%;margin-top:12px;min-height:48px;border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#1c1509;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--hi)}button:disabled{opacity:.5}
+.msg{min-height:22px;font-size:14px;color:var(--red);margin-top:8px}details summary{cursor:pointer;color:var(--mute);min-height:40px;display:flex;align-items:center}
+.last{display:none}.small{font-size:13px;color:var(--mute)}
+</style></head><body><main>
+<h1><svg viewBox="0 0 24 24"><path d="M12 1 22 7v10l-10 6L2 17V7zm0 3.3L5 8.4v7.2l7 4.1 7-4.1V8.4zM12 7l4.5 8h-9z"/></svg>ตำนานดันเจี้ยน</h1>
+<p class="sub">ตัวช่วยเล่น D&amp;D 5e ที่โต๊ะ — ใส่รหัสห้องที่ DM ส่งมา แล้วเล่นได้เลย ไม่ต้องสมัคร</p>
+<div class="card last" id="lastc"><h2>เล่นต่อ</h2><button id="lastb"></button></div>
+<form class="card" id="joinf"><h2>เข้าห้อง (ผู้เล่น)</h2><label for="code">รหัสห้อง 6 ตัว</label><input id="code" maxlength="6" autocomplete="off" placeholder="ABC123" required><button>เข้าห้อง</button><div class="msg" id="jmsg" role="alert"></div></form>
+<details class="card"><summary>สำหรับ DM</summary>
+<form id="dmf"><h2>เข้าเป็น DM</h2><label for="dcode">รหัสห้อง</label><input id="dcode" maxlength="6" autocomplete="off" required><label for="dpass">รหัสผ่าน DM</label><input id="dpass" type="password" required><button>เข้าเป็น DM</button><div class="msg" id="dmsg" role="alert"></div></form>
+<form id="newf" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px"><h2>สร้างห้องใหม่</h2><label for="nname">ชื่อแคมเปญ</label><input id="nname" maxlength="60" placeholder="เช่น ตำนานแห่งอาร์เวน"><label for="npass">ตั้งรหัสผ่าน DM (อย่างน้อย 4 ตัว)</label><input id="npass" type="password" minlength="4" required><button>สร้างห้อง</button><div class="msg" id="nmsg" role="alert"></div><p class="small">รหัสผ่านนี้ใช้เข้าโหมด DM จากเครื่องอื่น จดไว้ด้วย</p></form>
+</details>
+</main><script>
+const URL0='https://ppnquqjddwnaqllsssny.supabase.co',KEY='sb_publishable_t_qxVqInnMdhtoZA5VhaKQ_xi0eA3Py';
+const rpc=async(f,b)=>{const r=await fetch(URL0+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'เชื่อมต่อไม่ได้');return j};
+const go=c=>location.href="/play.html?w="+c;const $=id=>document.getElementById(id);
+const last=localStorage.getItem('dnd-last');if(last){$('lastc').style.display='block';$('lastb').textContent='กลับเข้าห้อง '+last;$('lastb').onclick=()=>go(last)}
+const qc=new URLSearchParams(location.search).get('w');if(qc)$('code').value=qc.toUpperCase();
+$('joinf').onsubmit=async e=>{e.preventDefault();const c=$('code').value.trim().toUpperCase();$('jmsg').textContent='';try{const r=await rpc('world_info',{p_code:c});if(!r||!r.length)return $('jmsg').textContent='ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง';go(c)}catch(err){$('jmsg').textContent=err.message}};
+$('dmf').onsubmit=async e=>{e.preventDefault();const c=$('dcode').value.trim().toUpperCase();$('dmsg').textContent='';try{const ok=await rpc('check_dm',{p_code:c,p_pass:$('dpass').value});if(!ok)return $('dmsg').textContent='รหัสห้องหรือรหัสผ่านไม่ถูกต้อง';localStorage.setItem('dnd-dm-'+c,'1');go(c)}catch(err){$('dmsg').textContent=err.message}};
+$('newf').onsubmit=async e=>{e.preventDefault();$('nmsg').textContent='';const b=e.submitter;b.disabled=true;try{const c=await rpc('create_world',{p_name:$('nname').value,p_pass:$('npass').value});localStorage.setItem('dnd-dm-'+c,'1');alert('สร้างห้องแล้ว รหัสห้อง: '+c+'\nส่งรหัสนี้ให้เพื่อน');go(c)}catch(err){$('nmsg').textContent=err.message;b.disabled=false}};
+</script></body></html>
