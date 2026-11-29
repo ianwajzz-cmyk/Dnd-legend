@@ -1,29 +1,30 @@
 <!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>D&amp;D Legend Dungeon</title><meta name="theme-color" content="#0b0708"><link rel="manifest" href="/manifest.json"><link rel="icon" href="https://ppnquqjddwnaqllsssny.supabase.co/storage/v1/object/public/assets/static/art/favicon.png" type="image/png"><link rel="apple-touch-icon" href="https://ppnquqjddwnaqllsssny.supabase.co/storage/v1/object/public/assets/static/art/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<title>D&amp;D Legend Dungeon</title><meta name="theme-color" content="#0e0b09"><link rel="manifest" href="/manifest.json"><link rel="icon" href="https://ppnquqjddwnaqllsssny.supabase.co/storage/v1/object/public/assets/static/art/favicon.png" type="image/png"><link rel="apple-touch-icon" href="https://ppnquqjddwnaqllsssny.supabase.co/storage/v1/object/public/assets/static/art/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Trirong:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0708;--panel:#151012;--p2:#221719;--line:#3a2629;--hi:#5c3a3e;--ink:#f8f1f0;--mute:#b39c9e;--gold:#f7b9b9;--red:#c8181e;--err:#ff8a8a}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",sans-serif;display:flex;justify-content:center;padding:32px 18px}
-main{width:min(460px,100%)}h1{font:600 34px/1.2 Mitr,sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+:root{--bg:#0e0b09;--panel:#17120e;--p2:#2a2017;--line:#3a2d1e;--hi:#8a6a38;--ink:#efe3c8;--mute:#ab9a7c;--gold:#d8b25f;--red:#a8261c;--err:#ff9a7a;--corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M1.5 15V1.5H15' fill='none' stroke='%23c9a24a' stroke-width='1.2'/%3E%3Cpath d='M5 10V5h5' fill='none' stroke='%23c9a24a' stroke-opacity='.45'/%3E%3Ccircle cx='1.8' cy='1.8' r='1.8' fill='%23d8b25f'/%3E%3C/svg%3E");--corner-tr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg transform='rotate(90 11 11)'%3E%3Cpath d='M1.5 15V1.5H15' fill='none' stroke='%23c9a24a' stroke-width='1.2'/%3E%3Cpath d='M5 10V5h5' fill='none' stroke='%23c9a24a' stroke-opacity='.45'/%3E%3Ccircle cx='1.8' cy='1.8' r='1.8' fill='%23d8b25f'/%3E%3C/g%3E%3C/svg%3E");--corner-br:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg transform='rotate(180 11 11)'%3E%3Cpath d='M1.5 15V1.5H15' fill='none' stroke='%23c9a24a' stroke-width='1.2'/%3E%3Cpath d='M5 10V5h5' fill='none' stroke='%23c9a24a' stroke-opacity='.45'/%3E%3Ccircle cx='1.8' cy='1.8' r='1.8' fill='%23d8b25f'/%3E%3C/g%3E%3C/svg%3E");--corner-bl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cg transform='rotate(270 11 11)'%3E%3Cpath d='M1.5 15V1.5H15' fill='none' stroke='%23c9a24a' stroke-width='1.2'/%3E%3Cpath d='M5 10V5h5' fill='none' stroke='%23c9a24a' stroke-opacity='.45'/%3E%3Ccircle cx='1.8' cy='1.8' r='1.8' fill='%23d8b25f'/%3E%3C/g%3E%3C/svg%3E");--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .7 0 0 0 0 .45 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--grain),radial-gradient(ellipse 120% 70% at 50% 0,#22170f 0,var(--bg) 62%) fixed;color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",sans-serif;display:flex;justify-content:center;padding:32px 18px}
+main{width:min(460px,100%)}h1{font:700 30px/1.25 "Cinzel Decorative",Trirong,serif;color:var(--gold);margin:0 0 6px;display:flex;align-items:center;gap:12px}
 .sub{color:var(--mute);margin:0 0 22px}
-.seg{display:flex;background:#110e0b;border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:14px}
-.seg button{flex:1;margin:0;min-height:46px;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;border-radius:7px;cursor:pointer}
-.seg button.on{background:var(--p2);color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--red)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-h2{font:600 19px Mitr,sans-serif;margin:0 0 6px}.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+.seg{display:flex;background:#0c0907;border:1px solid var(--line);border-radius:4px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;margin:0;min-height:46px;border:0;background:none;color:var(--mute);font:inherit;font-weight:500;border-radius:3px;cursor:pointer}
+.seg button.on{background:var(--p2);color:var(--gold);font-weight:600;box-shadow:inset 0 -2px 0 var(--gold)}
+.card{background:var(--corner) 6px 6px no-repeat,var(--corner-tr) calc(100% - 6px) 6px no-repeat,var(--corner-br) calc(100% - 6px) calc(100% - 6px) no-repeat,var(--corner-bl) 6px calc(100% - 6px) no-repeat,linear-gradient(#19130e,#140f0b);border:1px solid #5a4426;border-radius:4px;box-shadow:inset 0 0 0 3px #120d0a,inset 0 0 0 4px #2e2416,0 12px 28px #0008;padding:22px;margin-bottom:14px}
+h2{color:var(--gold)}h2::before{content:"❧ ";color:#c73a24}
+h2{font:600 19px Trirong,serif;margin:0 0 6px}.hint{color:var(--mute);font-size:14px;margin:0 0 10px}
 label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
-input{width:100%;background:#110e0b;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:12px;font:inherit}input:focus{outline:2px solid var(--red);outline-offset:1px}
+input{width:100%;background:#0c0907;border:1px solid var(--line);color:var(--ink);border-radius:3px;padding:12px;font:inherit}input:focus{outline:1px solid var(--gold);outline-offset:1px}
 .code{text-transform:uppercase;letter-spacing:.35em;font-size:24px;text-align:center;font-weight:600}
-.btn{display:block;width:100%;margin-top:14px;min-height:50px;border-radius:9px;border:2px solid #000;background:var(--red);color:#fff;box-shadow:0 3px 0 #000;font:inherit;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;line-height:48px}
+.btn{display:block;width:100%;margin-top:14px;min-height:50px;border-radius:4px;border:1px solid #d8b25f99;background:linear-gradient(#b92e20,#8c1d14);color:#fff6e6;box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #00000040,0 2px 0 #000;font:inherit;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;line-height:48px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--hi);box-shadow:none}.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #000}.btn:disabled{opacity:.45;cursor:default}
 .msg{min-height:22px;font-size:14px;color:var(--err);margin-top:8px}.ok{color:var(--gold)}
 .room{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.room:first-of-type{border-top:0}
 .room .c{font-weight:600;letter-spacing:.15em;color:var(--gold)}.room .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.room .tag{font-size:12px;border:1px solid var(--hi);border-radius:20px;padding:1px 8px;color:var(--mute)}
-.room button{min-height:40px;border-radius:8px;border:1px solid var(--hi);background:none;color:var(--ink);padding:0 14px;font:inherit;cursor:pointer}
-.big{font:600 44px Mitr,sans-serif;letter-spacing:.25em;text-align:center;color:var(--gold);margin:6px 0}
+.room .tag{font-size:12px;border:1px solid var(--hi);border-radius:3px;padding:1px 8px;color:var(--mute)}
+.room button{min-height:40px;border-radius:3px;border:1px solid var(--hi);background:none;color:var(--ink);padding:0 14px;font:inherit;cursor:pointer}
+.big{font:600 44px Trirong,serif;letter-spacing:.25em;text-align:center;color:var(--gold);margin:6px 0}
 .qr{display:block;margin:10px auto;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px}
-.hero{position:relative;margin-top:104px}.hero .peek{position:absolute;right:22px;top:-118px;width:118px;height:118px;pointer-events:none;transform-origin:50% 100%;animation:peek .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes peek{from{transform:translateY(40px) scale(.85);opacity:0}}@media(prefers-reduced-motion:reduce){.hero .peek{animation:none}}
+.hero{position:relative;margin-top:104px}.hero .peek{position:absolute;right:22px;z-index:1;top:-118px;width:118px;height:118px;pointer-events:none;transform-origin:50% 100%;animation:peek .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes peek{from{transform:translateY(40px) scale(.85);opacity:0}}@media(prefers-reduced-motion:reduce){.hero .peek{animation:none}}
 .foot{color:var(--mute);font-size:13px;text-align:center;margin-top:18px}[hidden]{display:none!important}
 </style></head><body><main>
 <h1>D&amp;D Legend Dungeon</h1>
