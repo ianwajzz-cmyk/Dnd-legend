@@ -1,0 +1,35 @@
+/* ===== v32 mobile: windows fit the real visible screen, close button always reachable ===== */
+@media(max-width:640px){
+ .ov{padding:0;place-items:stretch;align-items:stretch}
+ .win{width:100%;height:100vh;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ .win>.hd{position:sticky;top:0;z-index:5;flex-wrap:nowrap;gap:8px;padding:8px 10px 0 14px;padding-top:max(8px,env(safe-area-inset-top));background:linear-gradient(#1a130e,#17120e)}
+ .win>.hd h3{flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .win>.hd .key{flex:none;min-height:44px;min-width:44px;padding:0 12px;font-weight:600;background:#2a2017;border-color:var(--gold)}
+ .win>.hd .key kbd{display:none}
+ .win>.hd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+ .win>.hd>h3{grid-column:1}
+ .win>.hd>.btn{width:auto;min-height:44px;margin:0;padding:0 14px}
+ .win>.hd>.gold{white-space:nowrap;font-size:14px}
+ .win>.hd .wtabs,.win>.hd .sptabs,.win>.hd .dtabs{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px 0 -14px;padding:2px 10px 6px 14px;width:auto}
+ .win>.hd .wtabs::-webkit-scrollbar{display:none}
+ .win>.hd .wtabs button{flex:none;min-height:38px;padding:4px 12px;font-size:14px;white-space:nowrap}
+ .win .body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
+ .win .col{padding:12px}
+}
+/* ===== v32 mobile: tighter main page so it does not feel oversized ===== */
+@media(max-width:560px){
+ body{font-size:15px}
+ .wrap,main.wrap{padding-left:10px;padding-right:10px}
+ .top{padding-left:10px;padding-right:10px}
+ .frame>.hd{padding:10px 14px}
+ .frame>.hd h3{font-size:16px}
+ .pad{padding:12px 14px}
+ .frame{background-size:16px 16px,16px 16px,16px 16px,16px 16px,auto}
+ .btn,.btn.ghost{min-height:42px}
+ .key{min-height:40px}
+ input,select{min-height:42px}
+ .portrait{width:64px;height:64px}
+ .notice{padding:10px 12px;font-size:14px}
+ .key kbd{display:none}
+}
+#invbar{z-index:15!important;bottom:max(12px,env(safe-area-inset-bottom))!important}@media(max-width:560px){#invbar{left:8px!important;bottom:8px!important;padding:4px 6px!important;font-size:12px!important}#invbar button{min-height:32px!important;padding:2px 8px!important}}
