@@ -33,3 +33,12 @@
  .key kbd{display:none}
 }
 #invbar{z-index:15!important;bottom:max(12px,env(safe-area-inset-bottom))!important}@media(max-width:560px){#invbar{left:8px!important;bottom:8px!important;padding:4px 6px!important;font-size:12px!important}#invbar button{min-height:32px!important;padding:2px 8px!important}}
+/* ===== v33 touch: smooth scrolling on phones ===== */
+@media (hover:none),(pointer:coarse){
+ body{background-attachment:scroll!important}
+ .top{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#120d0a!important}
+ .frame{box-shadow:inset 0 0 0 3px #120d0a,inset 0 0 0 4px #2e2416!important}
+ .win{box-shadow:none!important}
+ .slot{touch-action:pan-y!important;-webkit-touch-callout:none}
+ .btn:hover{filter:none}
+}
