@@ -675,6 +675,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--frame-hi);outline:1px
  .top h1.brand .homehint{width:17px;height:17px;flex:none;margin-left:3px;fill:var(--mute);opacity:.8}
  .top h1.brand:hover .homehint,.top h1.brand:focus-visible .homehint{fill:var(--gold);opacity:1}
  @media(hover:none){.top h1.brand .homehint{fill:var(--gold);opacity:.9}}
+.lkbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px}.lkbar.on{border-color:var(--gold)}.lkbar .lkttl{font-weight:600;color:var(--gold)}.lkbar.open{display:block}.lkbar .lkform{display:grid;gap:8px;max-width:360px;margin-top:10px}.lkbar .lkform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}.lkbar .lkurl{font-size:12px;color:var(--mute);word-break:break-all;background:#0c0907;padding:3px 7px;border-radius:5px}.lkbar .lkacts{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}.lkbar .btn.sm{min-height:34px;padding:4px 12px}.lkbar .lkerr{color:var(--red-hi)}.dtabs.sub .on{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -692,6 +693,35 @@ input:focus,select:focus,textarea:focus{border-color:var(--frame-hi);outline:1px
 <div id="toast" class="toast" hidden></div>
 <script>
 {
+const SBCFG={url:'https://ppnquqjddwnaqllsssny.supabase.co',key:'sb_publishable_t_qxVqInnMdhtoZA5VhaKQ_xi0eA3Py',play:'https://dnd-legend-me-nc-laude.vercel.app'};
+async function sbrpc(fn,body){const r=await fetch(SBCFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBCFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้');return j}
+(function(){let LINK=null;try{LINK=JSON.parse(localStorage.getItem('dnd-link')||'null')}catch(_){}
+ if(!(LINK&&LINK.w&&!window.DND_WORLD&&window.claude&&window.claude.use))return;
+ const W=LINK.w,origUse=window.claude.use.bind(window.claude);
+ const rid=()=>{const c='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';let x='';for(let i=0;i<20;i++)x+=c[Math.random()*c.length|0];return x};
+ let uid=localStorage.getItem('dnd-uid');if(!uid){uid='u_'+rid();localStorage.setItem('dnd-uid',uid)}
+ const isDM=localStorage.getItem('dnd-dm-'+W)==='1';
+ const C=new Map(),colL=new Map(),docL=new Map();let ready=false;const waiters=[];
+ const split=q=>{const i=q.lastIndexOf('/');return[q.slice(0,i),q.slice(i+1)]};
+ const col=c=>{if(!C.has(c))C.set(c,new Map());return C.get(c)};
+ const snapC=c=>({docs:[...col(c).entries()].map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:!ready}});
+ const snapD=q=>{const[c,id]=split(q),d=col(c).get(id);return{exists:d!==undefined,id,data:()=>d,metadata:{fromCache:!ready}}};
+ const fire=(c,id)=>{(colL.get(c)||[]).forEach(f=>{try{f(snapC(c))}catch(e){}});(docL.get(c+'/'+id)||[]).forEach(f=>{try{f(snapD(c+'/'+id))}catch(e){}})};
+ let sb;
+ async function init(){const m=await import('https://esm.sh/@supabase/supabase-js@2.45.4');sb=m.createClient(SBCFG.url,SBCFG.key,{realtime:{params:{eventsPerSecond:20}}});window.__sb=sb;
+  sb.channel('w-'+W).on('postgres_changes',{event:'*',schema:'public',table:'docs',filter:'world=eq.'+W},pl=>{const r=pl.new&&pl.new.coll?pl.new:pl.old;if(!r||!r.coll)return;if(pl.eventType==='DELETE')col(r.coll).delete(r.id);else col(r.coll).set(r.id,pl.new.data);fire(r.coll,r.id)}).subscribe();
+  let from=0;const N=1000;for(;;){const res=await sb.from('docs').select('coll,id,data').eq('world',W).range(from,from+N-1);if(res.error)throw res.error;res.data.forEach(r=>col(r.coll).set(r.id,r.data));if(res.data.length<N)break;from+=N}
+  ready=true;[...colL.keys()].forEach(c=>fire(c,''));[...docL.keys()].forEach(q=>{const[c,id]=split(q);fire(c,id)});waiters.splice(0).forEach(f=>f())}
+ const SBready=init().catch(e=>{console.error('online link load failed',e);ready=true;waiters.splice(0).forEach(f=>f())});
+ const db={collection:c=>({doc:()=>({id:rid()}),onSnapshot:cb=>{const a=colL.get(c)||[];a.push(cb);colL.set(c,a);if(ready)setTimeout(()=>cb(snapC(c)),0);return()=>colL.set(c,(colL.get(c)||[]).filter(f=>f!==cb))}}),
+  doc:q=>({onSnapshot:cb=>{const a=docL.get(q)||[];a.push(cb);docL.set(q,a);if(ready)setTimeout(()=>cb(snapD(q)),0);return()=>docL.set(q,(docL.get(q)||[]).filter(f=>f!==cb))},
+   set:async body=>{const[c,id]=split(q);col(c).set(id,body);fire(c,id);await SBready;const res=await sb.from('docs').upsert({world:W,coll:c,id,data:body,updated_at:new Date().toISOString()});if(res.error)throw{code:'unavailable',message:res.error.message}},
+   delete:async()=>{const[c,id]=split(q);col(c).delete(id);fire(c,id);await SBready;const res=await sb.from('docs').delete().eq('world',W).eq('coll',c).eq('id',id);if(res.error)throw{code:'unavailable',message:res.error.message}}})};
+ const userO={id:async()=>uid,isOwner:async()=>isDM};
+ const assetsO={upload:async blob=>{await SBready;const id=rid(),ext=(blob.type||'image/jpeg').split('/')[1]||'jpg',path=W+'/'+id+'.'+ext;const res=await sb.storage.from('assets').upload(path,blob,{contentType:blob.type||'image/jpeg',upsert:false});if(res.error)throw res.error;const u=sb.storage.from('assets').getPublicUrl(path);return{id,url:u.data.publicUrl}}};
+ window.claude.use=n=>n==='db'?SBready.then(()=>db):n==='user'?Promise.resolve(userO):n==='assets'?Promise.resolve(assetsO):origUse(n);
+ window.__LINKED=W;
+})();
 const st={items:[],monsters:[],npcs:[],chapters:[],players:[],meta:{},rooms:[],combats:[],metaMain:{},combatMain:{active:false}};
 let dmRoll={};let booted=false,db=null,user=null,sample=null,assets=null,refBusy=0,uid=null,owner=false,mode='player',tab='combat',loaded=new Set(),slow=false,blocked=false;
 let dmPV=false,trRT=null,pview='play',bulk=null,resub=null,dmSheet=null,mpQ='',mpN=1,conn={st:'wait',last:0,err:0},pw=0,prevCombat=null,prevScene=null,prevNotice=null,prevReveal=null;
@@ -1841,11 +1871,21 @@ function monPick(where,current){const lv=partyLv(),cur=current||[],raw=cur.reduc
  ${n?`<div class="row" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><span>รวม ${n} ตัว · ${adj} XP (ปรับแล้ว)</span>${badge(r)}</div>`:''}</div>`}
 const tokMons=toks=>{const g={};(toks||[]).filter(t=>t.k==='m'&&mon(t.id)).forEach(t=>g[t.id]=(g[t.id]||0)+1);return Object.entries(g).map(([id,q])=>({id,q}))};
 function placeMon(id,q){const used=new Set(draft.tokens.map(t=>t.x+','+t.y));let left=q;for(let x=7;x>=0&&left;x--)for(let y=0;y<5&&left;y++){if(!used.has(x+','+y)){draft.tokens.push({k:'m',id,x,y});used.add(x+','+y);left--}}if(left)toast('แผนที่เต็ม วางได้ไม่ครบ')}
+function linkBar(){if(window.DND_WORLD)return '';let link=null;try{link=JSON.parse(localStorage.getItem('dnd-link')||'null')}catch(_){}
+ if(link&&link.w){const inv=SBCFG.play+'/?w='+link.w;
+  return `<div class="lkbar on"><span class="lkttl">🔗 ออนไลน์</span><span>ห้อง <b class="gold">${link.w}</b></span><code class="lkurl">${inv}</code><span class="lkacts"><button class="btn ghost sm" data-a="copyinvite" data-v="${esc(inv)}">คัดลอกลิงก์ชวน</button><button class="btn ghost sm" data-a="unlink">เลิกเชื่อม</button></span></div>`;}
+ if(!linkOpen)return `<div class="lkbar"><span class="lkttl">เล่นกับเพื่อนออนไลน์</span><span class="small">DM สร้างห้องที่นี่ เพื่อนเข้าผ่านเว็บด้วยรหัสห้อง แล้วซิงก์กันสด — ปุ่ม AI ทำงานฝั่ง DM</span><button class="btn sm" data-a="linkopen" style="margin-left:auto">เชื่อมเกมกับเพื่อน</button></div>`;
+ const tab=(k,t)=>`<button class="${linkMode===k?'on':''}" data-a="linkmode" data-v="${k}">${t}</button>`;
+ const form=linkMode==='create'
+  ?`<div class="lkform"><label>ชื่อแคมเปญ<input id="lk-n" maxlength="60" placeholder="เช่น ตำนานแห่งอาร์เวน"></label><label>รหัสผ่าน DM (อย่างน้อย 4 ตัว)<input id="lk-p" type="password"></label><button class="btn" data-a="linkcreate" ${linkBusy?'disabled':''}>${linkBusy?'กำลังสร้าง…':'สร้างห้อง'}</button></div>`
+  :`<div class="lkform"><label>รหัสห้อง<input id="lk-c" maxlength="6" style="text-transform:uppercase" placeholder="ABC123"></label><label>รหัสผ่าน DM<input id="lk-jp" type="password"></label><button class="btn" data-a="linkjoin" ${linkBusy?'disabled':''}>${linkBusy?'กำลังเข้า…':'เข้าห้องเดิม'}</button></div>`;
+ return `<div class="lkbar open"><div class="row" style="justify-content:space-between"><div class="dtabs sub">${tab('create','สร้างห้องใหม่')}${tab('join','เข้าห้องเดิม')}</div><button class="btn ghost sm" data-a="linkclose">ยกเลิก</button></div>${form}${linkErr?`<p class="small lkerr">${esc(linkErr)}</p>`:''}<p class="small">หลังเชื่อม จอจะรีโหลดหนึ่งครั้งเพื่อเข้าโหมดออนไลน์</p></div>`;}
 function vDM(){const T=[['combat','การต่อสู้'],['ctrl','ผู้เล่น'],['story','เนื้อเรื่อง'],['mon','มอนสเตอร์'],['npc','NPC'],['item','ไอเทม'],['ref','กฎ & เวท']];
- return itemList()+roomBar()+`<div class="dtabs">${T.map(([k,v])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${v}</button>`).join('')}</div>${({combat:dCombat,ctrl:dCtrl,story:dStory,mon:dMon,npc:dNpc,item:dItem,ref:dLib}[tab]||dCombat)()}<p class="small attr">มีเนื้อหาจาก System Reference Document 5.1 และ 5.2 โดย Wizards of the Coast LLC ใช้ภายใต้สัญญาอนุญาต CC-BY-4.0 · ไอคอนจาก game-icons.net (Lorc, Delapouite และคณะ) CC BY 3.0 · ไอคอนไอเทม: Raven Fantasy Icons โดย Clockwork Raven (เวอร์ชันฟรี ใช้ในเกมแจกฟรี)</p>`}
+ return linkBar()+itemList()+roomBar()+`<div class="dtabs">${T.map(([k,v])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${v}</button>`).join('')}</div>${({combat:dCombat,ctrl:dCtrl,story:dStory,mon:dMon,npc:dNpc,item:dItem,ref:dLib}[tab]||dCombat)()}<p class="small attr">มีเนื้อหาจาก System Reference Document 5.1 และ 5.2 โดย Wizards of the Coast LLC ใช้ภายใต้สัญญาอนุญาต CC-BY-4.0 · ไอคอนจาก game-icons.net (Lorc, Delapouite และคณะ) CC BY 3.0 · ไอคอนไอเทม: Raven Fantasy Icons โดย Clockwork Raven (เวอร์ชันฟรี ใช้ในเกมแจกฟรี)</p>`}
 
 /* ---------- คู่มือในแอป (วิธีเล่น) ---------- */
 let helpOpen=false,helpTab=null,mpOpen=false,spPickOpen=false,armDel=null;
+let linkOpen=false,linkMode='create',linkBusy=false,linkErr='';
 document.addEventListener('toggle',e=>{const t=e.target;if(!t.classList)return;if(t.classList.contains('mpmore'))mpOpen=t.open;if(t.classList.contains('sppick'))spPickOpen=t.open},true);
 function armed(k){if(armDel===k){armDel=null;return true}armDel=k;clearTimeout(armed.t);armed.t=setTimeout(()=>armDel=null,4000);toast('กดลบอีกครั้งเพื่อยืนยัน');return false}
 const HELP={
@@ -1981,7 +2021,7 @@ const clr=id=>{delete kept[id];const e=document.getElementById(id);if(e)e.value=
 const saveCombat=()=>put(combatPath(),st.combat);
 
 /* ---------- actions ---------- */
-const A={gohome:()=>{pview='home';invOpen=false;lvOpen=false;cuOpen=false;helpOpen=false;shopOpen=null;mpOpen=false;spPickOpen=false;sel=null;dmSheet=null;dmPV=false;render()},
+const A={gohome:()=>{pview='home';invOpen=false;lvOpen=false;cuOpen=false;helpOpen=false;shopOpen=null;mpOpen=false;spPickOpen=false;sel=null;dmSheet=null;dmPV=false;render()},linkopen:()=>{linkOpen=true;linkErr='';render()},linkclose:()=>{linkOpen=false;render()},linkmode:v=>{linkMode=v;linkErr='';render()},copyinvite:v=>{try{navigator.clipboard.writeText(v)}catch(_){}toast('คัดลอกลิงก์ชวนแล้ว')},linkcreate:async()=>{if(linkBusy)return;const n=((document.getElementById('lk-n')||{}).value||'').trim(),pw=(document.getElementById('lk-p')||{}).value||'';if(!n){linkErr='ใส่ชื่อแคมเปญ';return render()}if(pw.length<4){linkErr='รหัสผ่านอย่างน้อย 4 ตัว';return render()}linkBusy=true;linkErr='';render();try{const c=await sbrpc('create_world',{p_name:n,p_pass:pw});localStorage.setItem('dnd-link',JSON.stringify({w:c,dm:true}));localStorage.setItem('dnd-dm-'+c,'1');location.reload()}catch(e){linkBusy=false;linkErr=e.message||'สร้างห้องไม่สำเร็จ';render()}},linkjoin:async()=>{if(linkBusy)return;const c=((document.getElementById('lk-c')||{}).value||'').trim().toUpperCase(),pw=(document.getElementById('lk-jp')||{}).value||'';if(c.length!==6){linkErr='รหัสห้อง 6 ตัว';return render()}linkBusy=true;linkErr='';render();try{const ok=await sbrpc('check_dm',{p_code:c,p_pass:pw});if(!ok){linkBusy=false;linkErr='รหัสห้องหรือรหัสผ่านไม่ถูกต้อง';return render()}localStorage.setItem('dnd-link',JSON.stringify({w:c,dm:true}));localStorage.setItem('dnd-dm-'+c,'1');location.reload()}catch(e){linkBusy=false;linkErr=e.message||'เข้าห้องไม่สำเร็จ';render()}},unlink:()=>{localStorage.removeItem('dnd-link');location.reload()},
  pview:v=>{pview=v;if(v==='play'&&hashRoom()&&hashRoom()!==(me()?.room||'main')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}render()},
  joinroom:r=>{mutMe(p=>{p.room=r;addLog(p,`${p.name} เข้าร่วมปาร์ตี้ ${roomName(r)}`,'drop')});pview='play';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}toast('เข้าร่วมปาร์ตี้แล้ว')},
  newhero:()=>{const p=me();if(!p)return;const {saved,room,log,outbox,got,id,...h}=clone(p);const doc={id:uid,saved:[{...h,at:Date.now()},...(p.saved||[])].slice(0,12),room:p.room||'main'};local('players',doc);cc=newCC();pview='play';render();put('players/'+uid,doc)},

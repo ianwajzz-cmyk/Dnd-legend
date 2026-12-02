@@ -26,11 +26,13 @@ input{width:100%;background:#0c0907;border:1px solid var(--line);color:var(--ink
 .qr{display:block;margin:10px auto;width:180px;height:180px;background:#fff;border-radius:8px;padding:8px}
 .hero{position:relative;margin-top:104px}.hero .peek{position:absolute;right:22px;z-index:1;top:-118px;width:118px;height:118px;pointer-events:none;transform-origin:50% 100%;animation:peek .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes peek{from{transform:translateY(40px) scale(.85);opacity:0}}@media(prefers-reduced-motion:reduce){.hero .peek{animation:none}}
 .foot{color:var(--mute);font-size:13px;text-align:center;margin-top:18px}[hidden]{display:none!important}
+@media(max-width:430px){body{padding:20px 14px}h1{font-size:23px;line-height:1.2}.sub{font-size:14px;margin-bottom:16px}.card{padding:16px}.btn{min-height:46px;line-height:44px}.hero{margin-top:72px}.hero .peek{width:92px;height:92px;top:-94px;right:14px}.big{font-size:36px}.code{font-size:21px;letter-spacing:.28em}h2{font-size:17px}}
+
 </style></head><body><main>
 <h1>D&amp;D Legend Dungeon</h1>
 <p class="sub">ตัวช่วยเล่น D&amp;D 5e ที่โต๊ะ ทุกจอซิงก์กันสด ไม่ต้องสมัครสมาชิก</p>
 
-<section id="invite" class="card" hidden><h2>คุณได้รับเชิญ</h2><p class="hint" id="invname"></p><button class="btn" id="invgo">เข้าห้องเป็นผู้เล่น</button></section>
+<section id="invite" class="card" hidden><h2>คุณได้รับเชิญ</h2><p class="hint" id="invname"></p><button class="btn" id="invgo">เข้าห้องเป็นผู้เล่น</button><button class="btn ghost" id="invother" style="margin-top:8px">เข้าห้องอื่น</button></section>
 
 <div class="hero"><img class="peek" src="https://ppnquqjddwnaqllsssny.supabase.co/storage/v1/object/public/assets/static/art/mascot.png" alt="" width="118" height="118"><div class="seg" role="tablist"><button role="tab" class="on" data-t="p">ผู้เล่น</button><button role="tab" data-t="d">DM</button></div></div>
 
@@ -68,7 +70,7 @@ let lk=0;$('code').oninput=async()=>{const c=$('code').value.trim().toUpperCase(
 $('joinf').onsubmit=e=>{e.preventDefault();const c=$('code').value.trim().toUpperCase();if($('joinb').disabled)return;remember(c,$('joinb').dataset.n,false);go(c)};
 // invite link ?w=CODE
 const qc=(new URLSearchParams(location.search).get('w')||'').toUpperCase();
-if(/^[A-Z0-9]{6}$/.test(qc)){rpc('world_info',{p_code:qc}).then(r=>{if(r&&r.length){$('invite').hidden=false;$('invname').textContent='ห้อง '+(r[0].name||qc)+' · รหัส '+qc;$('invgo').onclick=()=>{remember(qc,r[0].name,false);go(qc)}}else{$('code').value=qc;$('code').oninput()}}).catch(()=>{})}
+if(/^[A-Z0-9]{6}$/.test(qc)){rpc('world_info',{p_code:qc}).then(r=>{if(r&&r.length){$('invite').hidden=false;$('invname').textContent='ห้อง '+(r[0].name||qc)+' · รหัส '+qc;document.querySelector('.hero').hidden=true;$('tp').hidden=true;$('td').hidden=true;$('recent').hidden=true;$('invgo').onclick=()=>{remember(qc,r[0].name,false);go(qc)};$('invother').onclick=()=>{$('invite').hidden=true;document.querySelector('.hero').hidden=false;$('tp').hidden=false;drawRecent()}}else{$('code').value=qc;$('code').oninput()}}).catch(()=>{})}
 $('dmf').onsubmit=async e=>{e.preventDefault();const c=$('dcode').value.trim().toUpperCase();$('dmsg').textContent='';try{const ok=await rpc('check_dm',{p_code:c,p_pass:$('dpass').value});if(!ok)return $('dmsg').textContent='รหัสห้องหรือรหัสผ่านไม่ถูกต้อง';localStorage.setItem('dnd-dm-'+c,'1');const r=await rpc('world_info',{p_code:c}).catch(()=>[]);remember(c,r&&r[0]&&r[0].name,true);go(c)}catch(err){$('dmsg').textContent=err.message}};
 $('newf').onsubmit=async e=>{e.preventDefault();$('nmsg').textContent='';const b=e.submitter;b.disabled=true;try{const n=$('nname').value.trim();const c=await rpc('create_world',{p_name:n,p_pass:$('npass').value});localStorage.setItem('dnd-dm-'+c,'1');remember(c,n,true);
  $('td').hidden=true;$('made').hidden=false;$('mcode').textContent=c;$('mqr').src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(link(c));
