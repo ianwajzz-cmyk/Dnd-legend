@@ -668,11 +668,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--frame-hi);outline:1px
 }
 .ocard.add{border-style:dashed;border-color:var(--frame-hi);background:transparent}.ocard.add:hover{border-color:var(--gold)}.ocard .oplus{width:44px;height:44px;display:grid;place-items:center;font:600 30px/1 var(--display,serif);color:var(--gold);border:1px dashed var(--frame-hi);border-radius:4px}
 .cxf>div{display:grid;gap:10px;width:100%}.cxf label{display:grid;gap:4px;font-size:14px;color:var(--mute)}.cxf textarea{resize:vertical;font:inherit;padding:8px}.cxrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+ .top h1.brand{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:9px;padding:4px 10px;margin:-2px -6px;transition:background .12s}
+ .top h1.brand:hover,.top h1.brand:focus-visible{background:#ffffff12;outline:none}
+ .top h1.brand:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+ .top h1.brand:active{transform:translateY(1px)}
+ .top h1.brand .homehint{width:17px;height:17px;flex:none;margin-left:3px;fill:var(--mute);opacity:.8}
+ .top h1.brand:hover .homehint,.top h1.brand:focus-visible .homehint{fill:var(--gold);opacity:1}
+ @media(hover:none){.top h1.brand .homehint{fill:var(--gold);opacity:.9}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1 class="brand"><img src="art/mascot.png" alt="" width="30" height="30">D&amp;D Legend Dungeon</h1>
+  <h1 class="brand" data-a="gohome" role="button" tabindex="0" title="กลับหน้าแรก (เมนู)" aria-label="กลับหน้าแรก"><img src="art/mascot.png" alt="" width="30" height="30"><span class="btxt">D&amp;D Legend Dungeon</span><svg class="homehint" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-6h5.6v6H21V10.2z"/></svg></h1>
   <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="synct">กำลังเชื่อมต่อ…</span></span>
   <button class="helpbtn" data-a="help" aria-label="วิธีเล่น">วิธีเล่น</button>
   <div class="seg" id="seg" hidden>
@@ -1974,7 +1981,8 @@ const clr=id=>{delete kept[id];const e=document.getElementById(id);if(e)e.value=
 const saveCombat=()=>put(combatPath(),st.combat);
 
 /* ---------- actions ---------- */
-const A={pview:v=>{pview=v;if(v==='play'&&hashRoom()&&hashRoom()!==(me()?.room||'main')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}render()},
+const A={gohome:()=>{pview='home';invOpen=false;lvOpen=false;cuOpen=false;helpOpen=false;shopOpen=null;mpOpen=false;spPickOpen=false;sel=null;dmSheet=null;dmPV=false;render()},
+ pview:v=>{pview=v;if(v==='play'&&hashRoom()&&hashRoom()!==(me()?.room||'main')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}render()},
  joinroom:r=>{mutMe(p=>{p.room=r;addLog(p,`${p.name} เข้าร่วมปาร์ตี้ ${roomName(r)}`,'drop')});pview='play';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}toast('เข้าร่วมปาร์ตี้แล้ว')},
  newhero:()=>{const p=me();if(!p)return;const {saved,room,log,outbox,got,id,...h}=clone(p);const doc={id:uid,saved:[{...h,at:Date.now()},...(p.saved||[])].slice(0,12),room:p.room||'main'};local('players',doc);cc=newCC();pview='play';render();put('players/'+uid,doc)},
  usehero:i=>{const raw=st.players.find(x=>x.id===uid);const h=(raw?.saved||[])[+i];if(!h)return;const cur=me();const rest=raw.saved.filter((_,j)=>j!==+i);if(cur){const {saved,room,log,outbox,got,id,...c}=clone(cur);rest.unshift({...c,at:Date.now()})}
@@ -2261,6 +2269,7 @@ Object.assign(A,{shopopen:v=>{shopOpen=v;shopTab='buy';renderShop()},shopclose:(
  shopbuy:v=>{const [kind,id]=v.split('|'),n=npc(shopOpen),it=(SRD.cat||[]).find(x=>x.id===id);if(!n||!it)return;const pr=shopPrice(it),key=n.id+':'+(st.meta.scene||'');mutMe(p=>{if((p.gold||0)<pr)return toast('ทองไม่พอ');if(kind==='luck'){const lr=(p.shopRoll||{})[key];if(!lr||(lr.bought||[]).includes(id))return;lr.bought=[...(lr.bought||[]),id]}p.gold-=pr;addBag(p,toInv(it));addLog(p,`${p.name} ซื้อ ${it.name} จาก ${n.name} (${pr} ทอง)`)});toast('ซื้อ '+it.name+' แล้ว');setTimeout(renderShop,50)},
  shopsell:v=>{const i=+v,n=npc(shopOpen);mutMe(p=>{const it=p.bag[i];if(!it)return;const g=sellPrice(it);p.gold=(p.gold||0)+g;if((it.q||1)>1)it.q--;else p.bag.splice(i,1);addLog(p,`${p.name} ขาย ${inm(it)} ให้ ${n?.name||'พ่อค้า'} (+${g} ทอง)`)});setTimeout(renderShop,50)},
  sptab:v=>{spTab=v;render()},help:()=>{helpOpen=!helpOpen;renderHelp()},helpclose:()=>{helpOpen=false;renderHelp()},helptab:v=>{helpTab=v;renderHelp();const b=document.querySelector('.hbody');if(b)b.scrollTop=0}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('h1.brand[data-a]')){e.preventDefault();e.target.click()}});
 document.addEventListener('click',e=>{if(window.__noClick&&Date.now()-window.__noClick<300)return;let b=e.target.closest('[data-a]');if(b&&(b.dataset.a==='closesheet'||b.dataset.a==='helpclose'||b.dataset.a==='shopclose')&&b.classList.contains('ov')&&e.target!==b)b=null;if(b&&b.closest('summary')&&b.tagName==='BUTTON')e.preventDefault();if(!b||b.disabled||!A[b.dataset.a])return;
  if(b.classList.contains('ov')&&e.target!==b)return;e.preventDefault();A[b.dataset.a](b.dataset.v||'',b)});
 document.addEventListener('submit',e=>{e.preventDefault();const el=e.target,f=el.dataset.f;if(f==='savech')return A.savech();if(!F[f])return;const data=Object.fromEntries(new FormData(el));
