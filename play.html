@@ -1,0 +1,11 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D&amp;D and Friends</title><meta name="theme-color" content="#FBF9F4"><link rel="manifest" href="/manifest.json"><link rel="icon" href="https://qdllpxoywrkrihrzwxmz.supabase.co/storage/v1/object/public/assets/static/art/favicon.png" type="image/png"><link rel="apple-touch-icon" href="https://qdllpxoywrkrihrzwxmz.supabase.co/storage/v1/object/public/assets/static/art/apple-touch-icon.png"><style>body{margin:0;background:#FBF9F4;color:#141414;font:600 16px "Space Grotesk","Bai Jamjuree",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:16px}</style></head>
+<body><p id="m">กำลังโหลดเกม…</p><script>
+(function(){var o=location.origin,V='3',SB=o+'/app.html';
+function boot(t){
+ t=t.replace(/<script type="module">[\s\S]*?<\/script>/,'<scr'+'ipt src="'+o+'/shim.js?v='+V+'"><\/scr'+'ipt>');
+ t=t.replace('</head>','<link rel="stylesheet" href="'+o+'/patch.css?v='+V+'"></head>');
+ t=t.replace(/<\/body>(?![\s\S]*<\/body>)/,'<scr'+'ipt src="'+o+'/patch.js?v='+V+'"><\/scr'+'ipt></body>');
+ document.open();document.write(t);document.close()}
+fetch(SB+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(boot).catch(function(){document.getElementById('m').textContent='โหลดเกมไม่สำเร็จ ลองรีเฟรช'});
+})();
+</script></body></html>
