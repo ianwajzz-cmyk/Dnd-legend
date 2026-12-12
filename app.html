@@ -1161,12 +1161,12 @@ function model(L,rk,eq){L=L||{};eq=visEq(L,eq||{});const R=RACE[rk]||RACE.human,
  s+='</g>';return s}
 const modelSVG=(p,vb='0 -10 200 310')=>`<svg viewBox="${vb}" role="img" aria-label="โมเดลตัวละคร">${model(p.look,p.race,p.eq)}</svg>`;
 
-const ART=(kind,k)=>(kind==='class'&&window.CLASS_SVG&&CLASS_SVG[k])||`art/${kind}-${k}.jpg`;
+const ART=(kind,k)=>'';/* รูปเผ่า/คลาส/พื้นเพ ถูกถอดออกชั่วคราว */
 const okPic=u=>typeof u==='string'&&(/^\/_blob\/[\w.-]+$/.test(u)||/^art\/[\w-]+\.jpg$/.test(u)||(!!window.CLASS_SVG&&Object.values(CLASS_SVG).includes(u)));
 const picOf=p=>okPic(p?.pic?.url)?p.pic.url:null;
-const portraitImg=p=>{const u=picOf(p);return `<img class="pimg" src="${esc(u||ART('class',CLASS[p.cls]?p.cls:'fighter'))}" alt="${esc(p.name||'ตัวละคร')}">`};
+const portraitImg=p=>{const u=picOf(p);return `<img class="pimg" src="${esc(u||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}">`};
 const picState=p=>picOf(p)?'มีรูปแล้ว':p?.pic?.st==='wait'?'รอวาดรูป':'ยังไม่ได้ขอรูป';
-function ptile(p,cap){const u=picOf(p);return `<div class="ptile${u?'':' ph'}"><img src="${esc(u||ART('class',CLASS[p.cls]?p.cls:'fighter'))}" alt="${esc(p.name||'ตัวละคร')}"><div class="cap">${esc(cap??(u?'':p?.pic?.st==='wait'?'รอวาดรูปจากคำบรรยาย…':'ยังไม่มีรูป — เขียนหน้าตาแล้วกดขอรูป'))}</div></div>`}
+function ptile(p,cap){const u=picOf(p);return `<div class="ptile${u?'':' ph'}"><img src="${esc(u||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}"><div class="cap">${esc(cap??(u?'':p?.pic?.st==='wait'?'รอวาดรูปจากคำบรรยาย…':'ยังไม่มีรูป — เขียนหน้าตาแล้วกดขอรูป'))}</div></div>`}
 
 let GI=null;const giCache={};
 const gi=(n,cls='gi')=>GI?.icons?.[n]?`<svg class="${cls}" viewBox="0 0 512 512" aria-hidden="true">${GI.icons[n]}</svg>`:'';
@@ -1688,7 +1688,7 @@ function cxBgForm(c){const g=c.bgC,sk=g.sk||[],so=(sel)=>Object.entries(SKILL).m
  <label>ของติดตัว 1 ชิ้น<input id="cx-bi" data-ccx="bg:it" maxlength="30" value="${esc(g.it?.name||'')}"></label>
  <p class="small">ทองเริ่มต้น 10 ทอง</p></div></div>`}
 const nbsp=t=>String(t??'').replace(/\s*\(SRD 5\.\d\)/g,'').replace(/(\S) ([+\-−]\d)/g,'$1\u00a0$2');
-function optCard(kind,k,o,on,icon,sub){const ak={cls:'class',race:'race',bg:'bg'}[kind];return `<button class="ocard art${on?' on':''}" data-a="ccpick" data-v="${kind}:${k}"><img class="oimg" src="${ART(ak,k)}" alt="" loading="lazy"><span class="otx"><b>${esc(o.n)}</b><span class="small">${esc(nbsp(sub))}</span></span>${on?'<span class="ock">เลือกแล้ว</span>':''}</button>`}
+function optCard(kind,k,o,on,icon,sub){const ak={cls:'class',race:'race',bg:'bg'}[kind];const im=ART(ak,k);return `<button class="ocard${im?' art':''}${on?' on':''}" data-a="ccpick" data-v="${kind}:${k}">${im?`<img class="oimg" src="${im}" alt="" loading="lazy">`:''}<span class="otx"><b>${esc(o.n)}</b><span class="small">${esc(nbsp(sub))}</span></span>${on?'<span class="ock">เลือกแล้ว</span>':''}</button>`}
 function detailBox(title,en,rows,desc,img){return `<div class="odet${img?' art':''}">${img?`<img src="${img}" alt="${esc(title)}">`:''}<div><div class="row"><h3>${esc(title)}</h3><span class="small">${esc(en)}</span></div>${desc?`<p>${esc(desc)}</p>`:''}<dl class="kv">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div></div>`}
 function vCreate(){const c=cc,p=ccChar(c),C=CLASS[c.cls],R=RACE[c.race],B=BG[c.bg];
  const sw=(k,arr,obj='look')=>`<div class="sw">${arr.map(v=>`<button data-a="ccset" data-v="${k}:${v}" class="${c.look[k]===v?'on':''}" style="background:${v}" aria-label="สี ${v}"></button>`).join('')}</div>`;
