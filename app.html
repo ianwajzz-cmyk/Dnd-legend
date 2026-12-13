@@ -1175,10 +1175,10 @@ const ART_HAVE=new Set('race-human race-elf race-dwarf race-halfling race-tiefli
 const ART=(kind,k)=>ART_HAVE.has(kind+'-'+k)?'https://cdn.jsdelivr.net/gh/ianwajzz-cmyk/dnd-legend@cac192ab799265efc5476316e857c20ab03775dc/art/'+kind+'-'+k+'.svg':'';
 const okPic=u=>typeof u==='string'&&(/^\/_blob\/[\w.-]+$/.test(u)||/^art\/[\w-]+\.jpg$/.test(u)||/^https:\/\/cdn\.jsdelivr\.net\/gh\/ianwajzz-cmyk\/dnd-legend@[0-9a-f]{40}\/art\/[\w-]+\.svg$/.test(u)||(!!window.CLASS_SVG&&Object.values(CLASS_SVG).includes(u)));
 const picOf=p=>okPic(p?.pic?.url)?p.pic.url:null;
-const artOf=p=>ART('class',CLASS[p?.cls]?p.cls:'fighter')||ART('race',p?.race)||'';
-const portraitImg=p=>{const u=picOf(p)||artOf(p);return `<img class="pimg" src="${esc(u||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}">`};
+const clsArt=p=>ART('class',CLASS[p?.cls]?p.cls:'fighter')||ART('race',p?.race)||'';
+const portraitImg=p=>{const u=picOf(p)||clsArt(p);return `<img class="pimg" src="${esc(u||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}">`};
 const picState=p=>picOf(p)?'มีรูปแล้ว':p?.pic?.st==='wait'?'รอวาดรูป':'ยังไม่ได้ขอรูป';
-function ptile(p,cap){const u=picOf(p),f=u||artOf(p);return `<div class="ptile${f?'':' ph'}"><img src="${esc(f||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}"><div class="cap">${esc(cap??(u?'':p?.pic?.st==='wait'?'รอวาดรูปจากคำบรรยาย…':'ยังไม่มีรูป — เขียนหน้าตาแล้วกดขอรูป'))}</div></div>`}
+function ptile(p,cap){const u=picOf(p),f=u||clsArt(p);return `<div class="ptile${f?'':' ph'}"><img src="${esc(f||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}"><div class="cap">${esc(cap??(u?'':p?.pic?.st==='wait'?'รอวาดรูปจากคำบรรยาย…':'ยังไม่มีรูป — เขียนหน้าตาแล้วกดขอรูป'))}</div></div>`}
 
 let GI=null;const giCache={};
 const gi=(n,cls='gi')=>GI?.icons?.[n]?`<svg class="${cls}" viewBox="0 0 512 512" aria-hidden="true">${GI.icons[n]}</svg>`:'';
