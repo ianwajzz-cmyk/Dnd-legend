@@ -975,7 +975,7 @@ details summary,.chsec>summary,.mpmore summary,.spmore>summary,.splocked>summary
 .chip{min-width:44px;justify-content:center}
 .dtabs button.on,.dtabs.sub button.on,.wtabs button.on,.steps button.on,.stepbar button.on{border:2px solid var(--ink);border-radius:999px}
 /* stopgap until race/background art is redrawn: painted jpgs shown in ink-friendly monochrome */
-img[src*="art/race-"],img[src*="art/bg-"],img[src*="art/class-"]{filter:grayscale(1) contrast(1.05) brightness(1.06)}
+.oimg,.odet.art>img,.pimg{object-position:50% 18%}
 /* labelled bars need room for Thai glyphs */
 .bar:has(b){height:22px!important}
 .bar b{display:flex;align-items:center;justify-content:center;line-height:1!important;font-size:12px}
@@ -1161,7 +1161,8 @@ function model(L,rk,eq){L=L||{};eq=visEq(L,eq||{});const R=RACE[rk]||RACE.human,
  s+='</g>';return s}
 const modelSVG=(p,vb='0 -10 200 310')=>`<svg viewBox="${vb}" role="img" aria-label="โมเดลตัวละคร">${model(p.look,p.race,p.eq)}</svg>`;
 
-const ART=(kind,k)=>'';/* รูปเผ่า/คลาส/พื้นเพ ถูกถอดออกชั่วคราว */
+const ART_HAVE=new Set('race-human race-elf race-dwarf race-halfling race-tiefling race-dragonborn race-gnome race-halfelf race-halforc race-goliath race-birdfolk race-aasimar race-orc race-catfolk class-fighter class-barbarian class-paladin class-ranger class-rogue class-wizard class-monk class-cleric class-druid class-bard class-sorcerer class-warlock'.split(' '));
+const ART=(kind,k)=>ART_HAVE.has(kind+'-'+k)?'https://cdn.jsdelivr.net/gh/ianwajzz-cmyk/dnd-legend@ff53eb0498c8bf680af6510f3b7ba833e9e7300e/art/'+kind+'-'+k+'.jpg':'';
 const okPic=u=>typeof u==='string'&&(/^\/_blob\/[\w.-]+$/.test(u)||/^art\/[\w-]+\.jpg$/.test(u)||(!!window.CLASS_SVG&&Object.values(CLASS_SVG).includes(u)));
 const picOf=p=>okPic(p?.pic?.url)?p.pic.url:null;
 const portraitImg=p=>{const u=picOf(p);return `<img class="pimg" src="${esc(u||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}">`};
