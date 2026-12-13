@@ -985,9 +985,11 @@ button.chip{min-width:44px!important;box-sizing:border-box}
 <style id="iconcolors">
 /* equal-height option cards so race/background/class rows line up */
 .ocard{align-items:stretch}
-.ocard .otx{display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
-.ocard .otx b{white-space:normal;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ocard .otx .small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:4.2em}
+.ocard:not(.art){grid-template-columns:minmax(0,1fr)}
+.ocard .otx{display:flex;flex-direction:column;gap:3px;justify-content:flex-start;min-width:0}
+.ocard .otx b{white-space:normal;line-height:1.25;display:block}
+.ocard.art .otx b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:1.25em}
+.ocard .otx .small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;white-space:normal}
 .ocard.art .oimg{align-self:start}
 /* icon colours restored (rarity / spell school / skills) — keeps Ink Line layout */
 .r-common{--rc:#a99e8e;--rc-t:#7d7365}.r-uncommon{--rc:#6fbf5a;--rc-t:#3f8f2c}.r-rare{--rc:#5b9be0;--rc-t:#2f6fc0}.r-vrare,.r-epic{--rc:#b07ee0;--rc-t:#8a4fc4}.r-legendary{--rc:#e8a23a;--rc-t:#b9770d}.r-artifact{--rc:#ff5a4e;--rc-t:#d93a2e}
