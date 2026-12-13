@@ -1162,8 +1162,8 @@ function model(L,rk,eq){L=L||{};eq=visEq(L,eq||{});const R=RACE[rk]||RACE.human,
 const modelSVG=(p,vb='0 -10 200 310')=>`<svg viewBox="${vb}" role="img" aria-label="โมเดลตัวละคร">${model(p.look,p.race,p.eq)}</svg>`;
 
 const ART_HAVE=new Set('race-human race-elf race-dwarf race-halfling race-tiefling race-dragonborn race-gnome race-halfelf race-halforc race-goliath race-birdfolk race-aasimar race-orc race-catfolk class-fighter class-barbarian class-paladin class-ranger class-rogue class-wizard class-monk class-cleric class-druid class-bard class-sorcerer class-warlock'.split(' '));
-const ART=(kind,k)=>ART_HAVE.has(kind+'-'+k)?'https://cdn.jsdelivr.net/gh/ianwajzz-cmyk/dnd-legend@ff53eb0498c8bf680af6510f3b7ba833e9e7300e/art/'+kind+'-'+k+'.jpg':'';
-const okPic=u=>typeof u==='string'&&(/^\/_blob\/[\w.-]+$/.test(u)||/^art\/[\w-]+\.jpg$/.test(u)||/^https:\/\/cdn\.jsdelivr\.net\/gh\/ianwajzz-cmyk\/dnd-legend@[0-9a-f]{40}\/art\/[\w-]+\.jpg$/.test(u)||(!!window.CLASS_SVG&&Object.values(CLASS_SVG).includes(u)));
+const ART=(kind,k)=>ART_HAVE.has(kind+'-'+k)?'https://cdn.jsdelivr.net/gh/ianwajzz-cmyk/dnd-legend@cac192ab799265efc5476316e857c20ab03775dc/art/'+kind+'-'+k+'.svg':'';
+const okPic=u=>typeof u==='string'&&(/^\/_blob\/[\w.-]+$/.test(u)||/^art\/[\w-]+\.jpg$/.test(u)||/^https:\/\/cdn\.jsdelivr\.net\/gh\/ianwajzz-cmyk\/dnd-legend@[0-9a-f]{40}\/art\/[\w-]+\.svg$/.test(u)||(!!window.CLASS_SVG&&Object.values(CLASS_SVG).includes(u)));
 const picOf=p=>okPic(p?.pic?.url)?p.pic.url:null;
 const portraitImg=p=>{const u=picOf(p);return `<img class="pimg" src="${esc(u||ARTFB)}" alt="${esc(p.name||'ตัวละคร')}">`};
 const picState=p=>picOf(p)?'มีรูปแล้ว':p?.pic?.st==='wait'?'รอวาดรูป':'ยังไม่ได้ขอรูป';
