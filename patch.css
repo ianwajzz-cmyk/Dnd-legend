@@ -53,3 +53,4 @@
 .subf li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid #e4e4df;font-size:14px;line-height:1.55}
 .subf li.lk{opacity:.62}
 .subpre>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;border:1.5px dashed #141414;border-radius:12px;padding:8px 12px}
+.ftb{margin-top:8px}.ftb input{width:100%}.ftc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ftf li{grid-template-columns:64px minmax(0,1fr)}.ftf .tag{text-align:center}.lvcard .ftb{border-top:1px solid #e4e4df;padding-top:10px}
