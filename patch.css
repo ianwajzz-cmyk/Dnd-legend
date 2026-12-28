@@ -208,3 +208,5 @@ p,li,blockquote,dd{text-wrap:pretty}
  .lead{font-size:15px;margin-bottom:12px}
 }
 @media(max-width:640px){.sk div>span.small{display:block;line-height:1.2}.pcard .small{line-height:1.5}}
+.btn.sm,.x,.chip,.key{white-space:nowrap;flex-shrink:0}.btn{flex-shrink:0;max-width:100%}
+.hpbox .btn,.imenu .btn,.ccnav .btn,.pcard .btn,.two>.btn{flex-shrink:1}
