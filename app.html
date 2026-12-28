@@ -835,6 +835,8 @@ td{border-bottom:1px solid var(--rule)}
 .ov{background:rgba(251,249,244,.88)}
 .slot{background:var(--card);border:2px solid var(--ink);border-radius:12px;box-shadow:none;color:var(--ink-2)}
 .slot .lb{color:var(--ink-2);font-weight:600}
+.slot .slotico{font-size:22px;line-height:1;opacity:.45;filter:grayscale(1)}
+.slot.full .slotico{display:none}
 .slot .q{color:var(--ink);text-shadow:none;font-weight:700;font-family:var(--display)}
 .slot.sel{outline:3px solid var(--ink);outline-offset:2px}
 .slot.drag-over{background:var(--soft);border-style:dashed}
@@ -1091,6 +1093,7 @@ const RARK=['common','uncommon','rare','vrare','legendary','artifact'];
 const rarLegend=()=>`<div class="rlegend">${RARK.map(k=>`<span class="r-${k}"><i></i>${RAR[k]}</span>`).join('')}</div>`;
 const SLOTOF={weapon:'main',shield:'off',armor:'body',helmet:'head',gloves:'hands',boots:'feet',cloak:'back',amulet:'neck',ring:'ring'};
 const SLOT={head:'หัว',neck:'สร้อย',back:'ผ้าคลุม',body:'ลำตัว',main:'มือหลัก',off:'มือรอง',hands:'มือ',ring:'แหวน',feet:'เท้า'};
+const SLOTEMO={head:'🪖',neck:'📿',back:'🧥',body:'👕',main:'⚔️',off:'🛡️',hands:'🧤',ring:'💍',feet:'🥾'};
 const LOOKS={weapon:['sword','axe','staff','bow','dagger','mace','hammer','spear'],armor:['cloth','leather','chain','plate'],helmet:['helm','hood','wizhat']};
 const LOOKN={sword:'ดาบ',axe:'ขวาน',staff:'ไม้เท้า',bow:'ธนู',dagger:'มีดสั้น',mace:'กระบอง',hammer:'ค้อน',spear:'หอก',cloth:'ผ้า/เสื้อคลุม',leather:'หนัง',chain:'โซ่',plate:'แผ่นเหล็ก',helm:'หมวกเหล็ก',hood:'ฮู้ด',wizhat:'หมวกพ่อมด'};
 const DEFLOOK={weapon:'sword',armor:'leather',helmet:'helm'};
@@ -1780,7 +1783,7 @@ function hpCard(p){return `<div class="frame"><div class="hd"><h3>HP & ทอง
 function partyHTML(){const o=PS().filter(p=>p.id!==uid);return `<div class="frame"><div class="hd"><h3>ปาร์ตี้</h3><span class="small">${o.length+1} คน</span></div><div class="pad">${o.length?o.map(p=>`<div class="row" style="justify-content:flex-start;gap:10px;margin-bottom:10px"><div class="portrait" style="width:44px;height:44px">${portraitImg(p)}</div><div style="flex:1"><b>${esc(p.name)}</b> <span class="small">${esc(RACE[p.race]?.n||'')} ${esc(CLASS[p.cls]?.n||'')} Lv${p.lvl} · AC ${acOf(p)}</span><div class="bar" style="height:8px"><i style="width:${p.hp/p.maxHp*100}%"></i></div><div class="small">HP ${p.hp}/${p.maxHp}</div></div></div>`).join(''):'<p class="small" style="margin:0">ยังไม่มีเพื่อน — ให้ DM แชร์ลิงก์</p>'}
  <ul class="log" style="margin-top:6px">${feed().slice(0,8).map(l=>`<li class="${l.c}">${esc(l.t)}</li>`).join('')}</ul></div></div>`}
 const feed=()=>PS().flatMap(p=>p.log||[]).sort((a,b)=>b.at-a.at);
-function slotHTML(it,attrs,label,selected){return `<button class="slot${it?' full r-'+esc(it.rarity):''}${selected?' sel':''}" ${attrs} title="${esc(it?inm(it):label)}" aria-label="${esc(it?inm(it):label)}">${it?itemIco(it):''}${it&&it.q>1?`<span class="q">${it.q}</span>`:''}${label&&!it?`<span class="lb">${label}</span>`:''}</button>`}
+function slotHTML(it,attrs,label,selected,ico){return `<button class="slot${it?' full r-'+esc(it.rarity):''}${selected?' sel':''}" ${attrs} title="${esc(it?inm(it):label)}" aria-label="${esc(it?inm(it):label)}">${it?itemIco(it):(ico?`<span class="slotico">${ico}</span>`:'')}${it&&it.q>1?`<span class="q">${it.q}</span>`:''}${label&&!it?`<span class="lb">${label}</span>`:''}</button>`}
 
 let dropAsk=false;
 const usable=it=>it&&(it.type==='potion'||/ยา|ม้วน|คัมภีร์|น้ำมัน|ผง|ระเบิด|กรด|น้ำมนต์|ลูกธนู|ลูกหน้าไม้|กระสุน|เสบียง|คบเพลิง|เทียน|ขวด/.test(it.name)||it.type==='misc'&&(it.q||1)>1);
@@ -1796,7 +1799,7 @@ function giftSync(){const p=me();if(!p||(owner&&mode==='dm'))return;
  mutMe(q=>{inc.forEach(({g,from})=>{if(addBag(q,{...g.item,uid:rid()},g.item.q||1)){q.got=[...(q.got||[]),g.uid].slice(-60);addLog(q,`${q.name} ได้รับ ${inm(g.item)} จาก ${from.name}`,'drop');toast(`ได้รับ ${inm(g.item)} จาก ${from.name}`)}});
   if(sent.length)q.outbox=(q.outbox||[]).filter(g=>!sent.some(x=>x.uid===g.uid))})}
 function invWin(p){const C=CLASS[p.cls]||CLASS.fighter,R=RACE[p.race]||RACE.human,w=wt(p),cp=cap(p);
- const es=k=>slotHTML(p.eq[k],`data-a="selq" data-v="eq:${k}" data-drop="${k}" draggable="${p.eq[k]?'true':'false'}" data-drag="eq:${k}"`,SLOT[k],sel&&sel.from==='eq'&&sel.slot===k);
+ const es=k=>slotHTML(p.eq[k],`data-a="selq" data-v="eq:${k}" data-drop="${k}" draggable="${p.eq[k]?'true':'false'}" data-drag="eq:${k}"`,SLOT[k],sel&&sel.from==='eq'&&sel.slot===k,SLOTEMO[k]);
  const cur=sel&&(sel.from==='eq'?p.eq[sel.slot]:p.bag[sel.i]);
  const bag=[];for(let i=0;i<BAGN;i++){const it=p.bag[i];bag.push(slotHTML(it,`data-a="selq" data-v="bag:${i}" draggable="${it?'true':'false'}" data-drag="bag:${i}" data-drop="bag"`,'',sel&&sel.from==='bag'&&sel.i===i))}
  const det=cur?`<div class="detail r-${esc(cur.rarity)}"><div class="dethd">${artTile(cur)}<div><h4>${esc(inm(cur))}</h4><div class="small">${TYPE[cur.type]||''} · ${RAR[cur.rarity]||''}${SLOTOF[cur.type]?' · ช่อง'+SLOT[SLOTOF[cur.type]]:''}</div></div></div>
