@@ -41,3 +41,15 @@
  .slot{touch-action:pan-y!important;-webkit-touch-callout:none}
  .btn:hover{filter:none}
 }
+
+/* subclasses */
+.subbox{margin:0 0 14px}
+.subc{border:1.5px solid #cfcfca;border-radius:12px;margin:8px 0;padding:0 12px 10px;background:#fff;color:#141414}
+.subc.on{border-color:#141414;box-shadow:inset 0 0 0 1px #141414}
+.subh{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:44px;padding:8px 0 2px;background:none;border:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.subis{margin:0;font-size:14px;line-height:1.55}
+.subd{margin:10px 0;padding-left:12px;border-left:3px solid #141414;line-height:1.75;font-size:15px}
+.subf{list-style:none;margin:8px 0 0;padding:0}
+.subf li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid #e4e4df;font-size:14px;line-height:1.55}
+.subf li.lk{opacity:.62}
+.subpre>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;border:1.5px dashed #141414;border-radius:12px;padding:8px 12px}
