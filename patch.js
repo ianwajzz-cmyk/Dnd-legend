@@ -45,6 +45,7 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
   });
  }
  function hook(){var b=document.getElementById('invbtn');if(b&&!b.__qr){b.__qr=1;b.onclick=open;}}
+ window.twcInvite=open;
  hook();
  var iv=setInterval(hook,1000);setTimeout(function(){clearInterval(iv)},15000);
 })();
@@ -64,11 +65,25 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
    +'<div class="twc-l2" style="font-size:16px;opacity:0;transform:translateY(8px);transition:opacity .8s ease 1.3s,transform .8s ease 1.3s;color:#D8CDB6">บางครั้ง… การพูดคุยก็คือทางออก</div>'
    +'<div class="twc-l3" style="font-size:12px;letter-spacing:.1em;opacity:0;transition:opacity .8s ease 2.2s;margin-top:10px;color:#8a8577">แตะเพื่อเริ่ม</div>';
   document.body.appendChild(ov);
+  var step=1,tm=null;
+  /* second card: table manners */
+  function manners(){ if(step!==1)return; step=2; clearTimeout(tm);
+   var kids=[].slice.call(ov.children); kids.forEach(function(k){k.style.transition='opacity .6s ease';k.style.opacity='0'});
+   setTimeout(function(){
+    ov.innerHTML='<div class="twc-m" style="opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease;display:grid;gap:14px;justify-items:center">'
+     +'<div style="font-size:15px;color:#D8CDB6;font-weight:600">ก่อนเริ่มเล่น</div>'
+     +'<div style="line-height:1.3;font-weight:800;color:#FF4B3A;white-space:nowrap"><span style="font-size:clamp(30px,10vw,76px)">เคารพผู้เล่นคนอื่น</span><br><span style="font-size:clamp(48px,16vw,110px)">ฟัง DM</span></div>'
+     +'<div style="font-size:17px;line-height:1.8;color:#F4F1EA;max-width:22em">ให้เพื่อนพูดจบก่อน<br>ไม่เล่นแทนกัน<br>DM ตัดสินแล้ว เล่นต่อเลย</div>'
+     +'<div style="font-size:13px;color:#a39d8f;margin-top:8px">แตะเพื่อเริ่ม</div></div>';
+    var m=ov.querySelector('.twc-m'); if(rm)m.style.transition='none'; void m.offsetWidth; m.style.opacity='1'; m.style.transform='none';
+    step=3; tm=setTimeout(close,6500);
+   },rm?0:620); }
+  function next(){ if(step===1)manners(); else if(step===3)close(); }
   var done=false;
-  function close(){ if(done)return; done=true; ov.style.opacity='0'; setTimeout(function(){ if(ov.parentNode)ov.parentNode.removeChild(ov); },950); }
-  if(rm){ ov.style.transition='none'; ov.style.opacity='1'; ['twc-l1','twc-l2','twc-l3'].forEach(function(c){var el=ov.querySelector('.'+c);if(el){el.style.transition='none';el.style.opacity='1';el.style.transform='none';}}); setTimeout(close,2200); }
-  else { requestAnimationFrame(function(){ ov.style.opacity='1'; var l1=ov.querySelector('.twc-l1'),l2=ov.querySelector('.twc-l2'),l3=ov.querySelector('.twc-l3'); if(l1){l1.style.opacity='1';l1.style.transform='none';} if(l2){l2.style.opacity='1';l2.style.transform='none';} if(l3){l3.style.opacity='1';} }); setTimeout(close,4600); }
-  ov.addEventListener('click',close);
+  function close(){ if(done)return; done=true; clearTimeout(tm); ov.style.opacity='0'; setTimeout(function(){ if(ov.parentNode)ov.parentNode.removeChild(ov); },950); }
+  if(rm){ ov.style.transition='none'; ov.style.opacity='1'; ['twc-l1','twc-l2','twc-l3'].forEach(function(c){var el=ov.querySelector('.'+c);if(el){el.style.transition='none';el.style.opacity='1';el.style.transform='none';}}); tm=setTimeout(manners,2600); }
+  else { requestAnimationFrame(function(){ ov.style.opacity='1'; var l1=ov.querySelector('.twc-l1'),l2=ov.querySelector('.twc-l2'),l3=ov.querySelector('.twc-l3'); if(l1){l1.style.opacity='1';l1.style.transform='none';} if(l2){l2.style.opacity='1';l2.style.transform='none';} if(l3){l3.style.opacity='1';} }); tm=setTimeout(manners,4600); }
+  ov.addEventListener('click',next);
  }
  if(document.body)go(); else document.addEventListener('DOMContentLoaded',go);
 })();
