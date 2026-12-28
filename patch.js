@@ -48,3 +48,27 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
  hook();
  var iv=setInterval(hook,1000);setTimeout(function(){clearInterval(iv)},15000);
 })();
+
+/* ---------- intro splash (fade) ---------- */
+(function(){
+ try{ if(sessionStorage.getItem('twc_intro'))return; }catch(e){}
+ try{ sessionStorage.setItem('twc_intro','1'); }catch(e){}
+ var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function go(){
+  if(document.getElementById('twc-intro'))return;
+  var ov=document.createElement('div');ov.id='twc-intro';
+  ov.setAttribute('style','position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:#14110d;color:#F4F1EA;font-family:inherit;opacity:0;transition:opacity .9s ease;cursor:pointer');
+  ov.innerHTML=''
+   +'<div style="font-size:13px;letter-spacing:.42em;opacity:.7;text-transform:uppercase">The World Call</div>'
+   +'<div class="twc-l1" style="font-size:22px;font-weight:700;max-width:18em;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .8s ease .5s,transform .8s ease .5s">ในโลกนี้ คุณไม่จำเป็นต้องฆ่าทุกสิ่ง</div>'
+   +'<div class="twc-l2" style="font-size:16px;opacity:0;transform:translateY(8px);transition:opacity .8s ease 1.3s,transform .8s ease 1.3s;color:#D8CDB6">บางครั้ง… การพูดคุยก็คือทางออก</div>'
+   +'<div class="twc-l3" style="font-size:12px;letter-spacing:.1em;opacity:0;transition:opacity .8s ease 2.2s;margin-top:10px;color:#8a8577">แตะเพื่อเริ่ม</div>';
+  document.body.appendChild(ov);
+  var done=false;
+  function close(){ if(done)return; done=true; ov.style.opacity='0'; setTimeout(function(){ if(ov.parentNode)ov.parentNode.removeChild(ov); },950); }
+  if(rm){ ov.style.transition='none'; ov.style.opacity='1'; ['twc-l1','twc-l2','twc-l3'].forEach(function(c){var el=ov.querySelector('.'+c);if(el){el.style.transition='none';el.style.opacity='1';el.style.transform='none';}}); setTimeout(close,2200); }
+  else { requestAnimationFrame(function(){ ov.style.opacity='1'; var l1=ov.querySelector('.twc-l1'),l2=ov.querySelector('.twc-l2'),l3=ov.querySelector('.twc-l3'); if(l1){l1.style.opacity='1';l1.style.transform='none';} if(l2){l2.style.opacity='1';l2.style.transform='none';} if(l3){l3.style.opacity='1';} }); setTimeout(close,4600); }
+  ov.addEventListener('click',close);
+ }
+ if(document.body)go(); else document.addEventListener('DOMContentLoaded',go);
+})();
