@@ -2171,8 +2171,8 @@ function monPick(where,current){const lv=partyLv(),cur=current||[],raw=cur.reduc
  ${n?`<div class="row" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"><span>รวม ${n} ตัว · ${adj} XP (ปรับแล้ว)</span>${badge(r)}</div>`:''}</div>`}
 const tokMons=toks=>{const g={};(toks||[]).filter(t=>t.k==='m'&&mon(t.id)).forEach(t=>g[t.id]=(g[t.id]||0)+1);return Object.entries(g).map(([id,q])=>({id,q}))};
 function placeMon(id,q){const used=new Set(draft.tokens.map(t=>t.x+','+t.y));let left=q;for(let x=7;x>=0&&left;x--)for(let y=0;y<5&&left;y++){if(!used.has(x+','+y)){draft.tokens.push({k:'m',id,x,y});used.add(x+','+y);left--}}if(left)toast('แผนที่เต็ม วางได้ไม่ครบ')}
-function vDM(){const T=[['combat','การต่อสู้'],['ctrl','ผู้เล่น'],['story','เนื้อเรื่อง'],['mon','มอนสเตอร์'],['npc','NPC'],['item','ไอเทม'],['ref','กฎ & เวท']];
- return itemList()+roomBar()+`<div class="dtabs">${T.map(([k,v])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${v}</button>`).join('')}</div>${({combat:dCombat,ctrl:dCtrl,story:dStory,mon:dMon,npc:dNpc,item:dItem,ref:dLib}[tab]||dCombat)()}<p class="small attr">มีเนื้อหาจาก System Reference Document 5.1 และ 5.2 โดย Wizards of the Coast LLC ใช้ภายใต้สัญญาอนุญาต CC-BY-4.0 · ไอคอนจาก game-icons.net (Lorc, Delapouite และคณะ) CC BY 3.0 · ไอคอนไอเทม: Raven Fantasy Icons โดย Clockwork Raven (เวอร์ชันฟรี ใช้ในเกมแจกฟรี)</p>`}
+function vDM(){const T=[['combat','การต่อสู้'],['ctrl','ผู้เล่น'],['story','เนื้อเรื่อง'],['mon','มอนสเตอร์'],['npc','NPC'],['shop','ร้านค้า'],['item','ไอเทม'],['ref','กฎ & เวท']];
+ return itemList()+roomBar()+`<div class="dtabs">${T.map(([k,v])=>`<button class="${tab===k?'on':''}" data-a="tab" data-v="${k}">${v}</button>`).join('')}</div>${({combat:dCombat,ctrl:dCtrl,story:dStory,mon:dMon,npc:dNpc,shop:dShop,item:dItem,ref:dLib}[tab]||dCombat)()}<p class="small attr">มีเนื้อหาจาก System Reference Document 5.1 และ 5.2 โดย Wizards of the Coast LLC ใช้ภายใต้สัญญาอนุญาต CC-BY-4.0 · ไอคอนจาก game-icons.net (Lorc, Delapouite และคณะ) CC BY 3.0 · ไอคอนไอเทม: Raven Fantasy Icons โดย Clockwork Raven (เวอร์ชันฟรี ใช้ในเกมแจกฟรี)</p>`}
 
 /* ---------- คู่มือในแอป (วิธีเล่น) ---------- */
 let helpOpen=false,helpTab=null,mpOpen=false,spPickOpen=false,armDel=null;
@@ -2276,19 +2276,36 @@ document.addEventListener('toggle',e=>{const t=e.target;if(t.dataset&&t.dataset.
 /* ---------- ร้านค้า NPC ---------- */
 const RORD=['common','uncommon','rare','vrare'];
 let shopOpen=null,shopTab='buy';
-function shopCap(n){const m=n?.shopMax;if(m&&m!=='auto'&&RORD.includes(m))return m;const L=PS().map(p=>p.lvl||1),a=L.length?L.reduce((x,y)=>x+y,0)/L.length:1;return a<=4?'uncommon':a<=10?'rare':'vrare'}
+function shopCap(n){const m=n?.shopMax;let capi;if(m&&m!=='auto'&&RORD.includes(m))capi=RORD.indexOf(m);else{const L=PS().map(p=>p.lvl||1),a=L.length?L.reduce((x,y)=>x+y,0)/L.length:1;capi=a<=4?1:a<=10?2:3}capi=Math.min(RORD.length-1,capi+(+st.meta.unlock||0));return RORD[capi]}
 function srand(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return((h>>>0)%100000)/100000}}
 function spick(arr,n,rnd){const a=[...arr],o=[];while(a.length&&o.length<n)o.push(a.splice(Math.floor(rnd()*a.length),1)[0]);return o}
 const shopPrice=it=>{const v=+it.value||0;if(v>0)return Math.max(1,Math.round(v));return {common:50,uncommon:300,rare:3000,vrare:20000}[it.rarity]||10};
 const sellPrice=it=>Math.max(1,Math.floor((+it.value||shopPrice(it))/2));
 const BASICN=/^(Potion of Healing|Rations|Torch|Rope|Bedroll|Waterskin|Tinderbox|Backpack|Healer's Kit|Antitoxin|Oil|Candle|Crowbar|Piton|Arrows|Crossbow Bolts|Mess Kit|Hooded Lantern)/i;
 function shopFit(t,it){const ty=it.type;if(t==='smith')return ['weapon','armor','shield','helmet','gloves','boots'].includes(ty);if(t==='alch')return ty==='potion'||/kit|antitoxin|vial|herb|poison|oil|acid|alchemist/i.test(it.en||'');if(t==='magic')return !!it.magic||/scroll|wand|staff|orb|crystal|component/i.test(it.en||'');if(t==='travel')return ty==='misc'&&!it.magic||ty==='boots'||ty==='cloak';return ty==='misc'||ty==='potion'}
-function shopStock(n){const cat=SRD.cat||[],t=n.shop||'general',cap=RORD.indexOf(shopCap(n)),rnd=srand(n.id+':'+(st.meta.scene||''));
+function shopStock(n,scOv){const scene=scOv!=null?scOv:(st.meta.scene||'');const cat=SRD.cat||[],t=n.shop||'general',cap=RORD.indexOf(shopCap(n)),rnd=srand(n.id+':'+scene);
  const sc=it=>(it.en==='Potion of Healing'?9:0)+(shopFit(t,it)?2:0)+(BASICN.test(it.en||'')?1:0),basic=cat.filter(it=>it.rarity==='common'&&(!it.magic||it.type==='potion')&&(BASICN.test(it.en||'')||(shopFit(t,it)&&+it.value>0))).sort((a,b)=>(sc(b)-sc(a))||(a.value-b.value));
  const seen=new Set(),base=[];for(const it of basic){if(seen.has(it.en))continue;seen.add(it.en);base.push(it);if(base.length>=(t==='general'||t==='travel'?14:10))break}
  const pool=cat.filter(it=>it.magic&&RORD.indexOf(it.rarity)>=1&&RORD.indexOf(it.rarity)<=Math.max(1,cap-1)&&shopFit(t,it));
  const special=t==='general'||t==='travel'?spick(pool,1,rnd):spick(pool,t==='magic'?3:2,rnd);
  return {base,special,cap:RORD[cap]}}
+function lockedPreview(n,scene){const cur=RORD.indexOf(shopCap(n));if(cur>=RORD.length-1)return [];const cat=SRD.cat||[],t=n.shop||'general',rnd=srand(n.id+':lock:'+(scene||''));const pool=cat.filter(it=>it.magic&&RORD.indexOf(it.rarity)===cur+1&&(shopFit(t,it)||t==='general'));return spick(pool,t==='magic'?3:2,rnd)}
+function dShop(){const U=+st.meta.unlock||0,scenes=chs();
+ let h=`<div class="frame"><div class="hd"><h3>ร้านค้าตามเซกชัน (DM)</h3></div><div class="pad"><p class="small" style="margin-top:0">ดูว่าร้านในแต่ละฉากขายอะไร ไว้บอกผู้เล่นตอนมาซื้อ · ยิ่งทำเควสจบ ร้านยิ่งปลดของแรงขึ้น</p><div class="srow"><button class="btn ghost sm" data-a="unlockdn">− ลดระดับ</button><b style="flex:1;text-align:center;align-self:center">ปลดล็อกร้าน: +${U} ชั้น</b><button class="btn ghost sm" data-a="unlockup">+ ปลดของแรงขึ้น</button></div></div></div>`;
+ scenes.forEach(ch=>{const shops=(ch.tokens||[]).filter(t=>t.k==='n').map(t=>npc(t.id)).filter(nn=>nn&&nn.shop),side=ch.side||[];
+  h+=`<div class="frame"><div class="hd"><h3>${esc(ch.title||'ฉาก')}</h3></div><div class="pad">`;
+  h+=`<h5 class="shh">เควสย่อยในฉากนี้</h5>`;
+  h+= side.length?side.map((q,i)=>`<label class="inl" style="display:flex;gap:8px;align-items:center;margin:5px 0"><input type="checkbox" data-a="sqtog" data-v="${esc(ch.id)}|${i}"${q.done?' checked':''}> <span${q.done?' style="opacity:.55;text-decoration:line-through"':''}>${esc(q.t)}</span></label>`).join(''):'<p class="small">ยังไม่มีเควสย่อย — เพิ่มด้านล่าง (ทำเสร็จ = ปลดของร้านแรงขึ้น)</p>';
+  h+=`<form data-f="sqadd"><input type="hidden" name="cid" value="${esc(ch.id)}"><div class="srow"><input name="t" maxlength="80" placeholder="+ เควสย่อย เช่น ช่วยตามหาแมวที่หาย" aria-label="เควสย่อย"><button class="btn ghost sm">เพิ่ม</button></div></form>`;
+  if(shops.length){shops.forEach(nn=>{const S=shopStock(nn,ch.id),lk=lockedPreview(nn,ch.id);
+    h+=`<div style="border-top:1px solid var(--rule);margin-top:10px;padding-top:8px"><h5 class="shh">🏪 ${esc(nn.name)} · ${SHOPT[nn.shop]||''} <span class="small">(เพดาน ${RAR[S.cap]||S.cap})</span></h5>`;
+    h+=`<div class="small"><b>ของพื้นฐาน:</b> ${S.base.map(it=>esc(it.name)).join(', ')||'-'}</div>`;
+    if(S.special.length)h+=`<div class="small"><b>ของพิเศษ:</b> ${S.special.map(it=>esc(it.name)+' ('+(RAR[it.rarity]||'')+')').join(', ')}</div>`;
+    if(lk.length)h+=`<div class="small" style="opacity:.65">🔒 ปลดเพิ่มเมื่อทำเควส: ${lk.map(it=>esc(it.name)).join(', ')}</div>`;
+    h+=`</div>`})}
+  else h+=`<p class="small" style="border-top:1px solid var(--rule);margin-top:10px;padding-top:8px">ไม่มีร้านค้าในฉากนี้ — ไปแท็บ NPC วางพ่อค้าลงแผนที่ฉากนี้ได้</p>`;
+  h+=`</div></div>`});
+ return h}
 function luckItems(n,p,r){const cat=SRD.cat||[],t=n.shop||'general',cap=RORD.indexOf(shopCap(n)),rnd=srand(n.id+':'+p.id+':'+(st.meta.scene||'')+':'+r),sp=new Set(shopStock(n).special.map(x=>x.id));
  const lim=r>=20?Math.min(3,cap+1):r>=15?cap:Math.max(1,cap-1),cnt=r>=20?3:r>=15?2:r>=10?1:0;if(!cnt)return [];
  const pool=cat.filter(it=>it.magic&&!sp.has(it.id)&&RORD.indexOf(it.rarity)>=1&&RORD.indexOf(it.rarity)<=lim&&(shopFit(t,it)||t==='general'));
@@ -2433,6 +2450,9 @@ const A={gohome:()=>{pview='home';invOpen=false;lvOpen=false;cuOpen=false;helpOp
   rw=null;clearKept('rw');toast('แจกรางวัลแล้ว');render()},
  /* DM: scenes */
  showsc:id=>{st.meta={...st.meta,scene:st.meta.scene===id?'':id};put(metaPath(),st.meta);render()},
+ unlockup:()=>{st.meta={...st.meta,unlock:Math.min(RORD.length-1,(+st.meta.unlock||0)+1)};put(metaPath(),st.meta);toast('ปลดล็อกร้านขึ้น 1 ชั้น');render()},
+ unlockdn:()=>{st.meta={...st.meta,unlock:Math.max(0,(+st.meta.unlock||0)-1)};put(metaPath(),st.meta);render()},
+ sqtog:v=>{const p=v.split('|'),c=chap(p[0]);if(!c)return;c.side=c.side||[];const q=c.side[+p[1]];if(!q)return;const was=q.done;q.done=!q.done;local('chapters',c);put('chapters/'+c.id,c);if(!was&&q.done){st.meta={...st.meta,unlock:Math.min(RORD.length-1,(+st.meta.unlock||0)+1)};put(metaPath(),st.meta);toast('ทำเควสย่อยเสร็จ! ร้านปลดของแรงขึ้น')}render()},
  newch:()=>{draft={id:db.collection('chapters').doc().id,isNew:true,title:'',text:'',order:(Math.max(0,...st.chapters.map(c=>c.order||0))+1),tokens:[]};brush=null;clearKept('d-');render()},
  editch:id=>{const c=chap(id);draft={...clone(c),tokens:clone(c.tokens||[]),loot:clone(c.loot||[])};brush=null;clearKept('d-');render()},
  closech:()=>{draft=null;clearKept('d-');render()},
@@ -2486,6 +2506,7 @@ const F={phg:(f,el)=>{const h=num(f.h,-999,999,0),g=num(f.g,-1e6,1e6,0);if(!h&&!
  cadd:f=>{const id=resolveMon(f.m);if(!id)return;prep.m.push({id,q:num(f.q,1,20,1)})},scgen:f=>runGen({theme:f.theme,n:1,diff:'ปานกลาง',reuse:'on',scene:1}),
  cadd2:f=>{const id=resolveMon(f.m),m=mon(id);if(!m)return;const same=st.combat.list.filter(x=>x.ref===id).length;st.combat.list.push({cid:rid(),kind:'m',ref:id,name:same?`${m.name} #${same+1}`:m.name,init:d(20)+(+m.init||0),hp:+m.hp||1,maxHp:+m.hp||1,ac:+m.ac||10});saveCombat()},
  rwadd:f=>{const it=itemByName(f.i);if(it)rw.drops.push({uid:rid(),item:toInv(it),to:''})},
+ sqadd:f=>{const c=chap(f.cid);if(!c)return;const t=String(f.t||'').trim().slice(0,80);if(!t)return;c.side=c.side||[];c.side.push({t,done:false});local('chapters',c);put('chapters/'+c.id,c)},
  notice:f=>{st.meta={...st.meta,notice:f.t.trim()};put(metaPath(),st.meta);toast('ส่งประกาศแล้ว')},
  dbsave:f=>{const id=dbEdit||db.collection(dbKind).doc().id,o={...(dbEdit&&byId(dbKind,dbEdit)?clone(byId(dbKind,dbEdit)):{}),id};SCH[dbKind].f.forEach(([k,,t])=>{const raw=String(f[k]??'');o[k]=t==='n'?(+f[k]||0):t==='f'?fnum(f[k],0,500,0):t==='loot'?parseLoot(f[k]):k==='abil'?raw.split(/[,\s/]+/).filter(Boolean).slice(0,6).map(x=>num(x,1,30,10)):k==='info'?raw.split('\n').map(l=>{const [a,...r]=l.split('|');const dc=num(a,1,40,null);return dc!=null&&r.join('|').trim()?{dc,t:r.join('|').trim().slice(0,300)}:null}).filter(Boolean):t==='tr'?raw.split('\n').map(txtToTr).filter(Boolean):t==='act'?raw.split('\n').map(txtToAct).filter(Boolean):raw.trim()});if(dbKind==='monsters'){if(!Array.isArray(o.abil)||o.abil.length!==6)o.abil=[10,10,10,10,10,10];o.atk=Math.max(+o.atk||0,...(o.actions||[]).map(a=>+a.hit||0))}if(dbKind==='items'&&!o.look)o.look=DEFLOOK[o.type]||o.type;local(dbKind,o);put(dbKind+'/'+id,o);dbEdit=null;toast('บันทึกแล้ว')},
  gen:f=>f.scene?runGen(f):runAgent(f),aione:f=>aiOne(f.hint)
