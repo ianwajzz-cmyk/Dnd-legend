@@ -210,3 +210,14 @@ p,li,blockquote,dd{text-wrap:pretty}
 @media(max-width:640px){.sk div>span.small{display:block;line-height:1.2}.pcard .small{line-height:1.5}}
 .btn.sm,.x,.chip,.key{white-space:nowrap;flex-shrink:0}.btn{flex-shrink:0;max-width:100%}
 .hpbox .btn,.imenu .btn,.ccnav .btn,.pcard .btn,.two>.btn{flex-shrink:1}
+
+/* subclass icons v36: icon | name + English | tag, summary lines up under the name */
+.subc.hasic{padding:4px 14px 14px;margin:10px 0}
+.hasic .subh{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 0 6px}
+.subic{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,#fff);border:1.5px solid var(--sc)}
+.subic svg{width:32px;height:32px;display:block}
+.hasic .subn b,.hasic .subn .small{display:block;line-height:1.45;text-wrap:balance}
+.hasic .subh>.tag{justify-self:end;white-space:nowrap}
+.hasic .subis{margin:0;padding-left:58px;line-height:1.65;text-wrap:balance}
+.hasic .subd{margin:14px 0;text-wrap:pretty}
+.hasic .subf li{padding:10px 0;line-height:1.65}
