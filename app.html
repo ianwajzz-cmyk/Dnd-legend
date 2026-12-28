@@ -2318,9 +2318,10 @@ function dShop(){const U=+st.meta.unlock||0,scenes=chs();
   h+=`<form data-f="sqadd"><input type="hidden" name="cid" value="${esc(ch.id)}"><div class="srow"><input name="t" maxlength="80" placeholder="+ เควสย่อย เช่น ช่วยตามหาแมวที่หาย" aria-label="เควสย่อย"><button class="btn ghost sm">เพิ่ม</button></div></form>`;
   if(shops.length){shops.forEach(nn=>{const S=shopStock(nn,ch.id),lk=lockedPreview(nn,ch.id);
     h+=`<div style="border-top:1px solid var(--rule);margin-top:10px;padding-top:8px"><h5 class="shh">🏪 ${esc(nn.name)} · ${SHOPT[nn.shop]||''} <span class="small">(เพดาน ${RAR[S.cap]||S.cap})</span></h5>`;
-    h+=`<div class="small"><b>ของพื้นฐาน:</b> ${S.base.map(it=>esc(it.name)).join(', ')||'-'}</div>`;
-    if(S.special.length)h+=`<div class="small"><b>ของพิเศษ:</b> ${S.special.map(it=>esc(it.name)+' ('+(RAR[it.rarity]||'')+')').join(', ')}</div>`;
-    if(lk.length)h+=`<div class="small" style="opacity:.65">🔒 ปลดเพิ่มเมื่อทำเควส: ${lk.map(it=>esc(it.name)).join(', ')}</div>`;
+    const prow=(it,extra)=>`<div class="small" style="display:flex;justify-content:space-between;gap:10px;padding:1px 0"><span>${esc(it.name)}${extra||''}</span><b class="gold" style="white-space:nowrap">${shopPrice(it).toLocaleString()} ทอง</b></div>`;
+    h+=`<div class="small" style="margin-top:4px;opacity:.7">ของพื้นฐาน</div>${S.base.map(it=>prow(it)).join('')||'<div class="small">-</div>'}`;
+    if(S.special.length)h+=`<div class="small" style="margin-top:4px;opacity:.7">ของพิเศษของร้าน</div>${S.special.map(it=>prow(it,` <span style="opacity:.6">(${RAR[it.rarity]||''})</span>`)).join('')}`;
+    if(lk.length)h+=`<div class="small" style="margin-top:4px;opacity:.6">🔒 ปลดเพิ่มเมื่อทำเควส</div>${lk.map(it=>prow(it,` <span style="opacity:.6">(${RAR[it.rarity]||''})</span>`)).join('')}`;
     h+=`</div>`})}
   else h+=`<p class="small" style="border-top:1px solid var(--rule);margin-top:10px;padding-top:8px">ไม่มีร้านค้าในฉากนี้ — ไปแท็บ NPC วางพ่อค้าลงแผนที่ฉากนี้ได้</p>`;
   h+=`</div></div>`});
