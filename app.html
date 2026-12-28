@@ -993,14 +993,36 @@ button.chip{min-width:44px!important;box-sizing:border-box}
 .ocard.art .otx b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:1.25em}
 .ocard .otx .small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4;min-height:2.8em;white-space:normal}
 .ocard.art .oimg{align-self:start}
-/* icon colours restored (rarity / spell school / skills) — keeps Ink Line layout */
-.r-common{--rc:#a99e8e;--rc-t:#7d7365}.r-uncommon{--rc:#6fbf5a;--rc-t:#3f8f2c}.r-rare{--rc:#5b9be0;--rc-t:#2f6fc0}.r-vrare,.r-epic{--rc:#b07ee0;--rc-t:#8a4fc4}.r-legendary{--rc:#e8a23a;--rc-t:#b9770d}.r-artifact{--rc:#ff5a4e;--rc-t:#d93a2e}
+/* icon colours: every icon keeps its own hue, dark enough to stand off the white page (>=4.5:1), on a tint of itself */
+.r-common{--rc:#6b5b45;--rc-t:#4a3f30}.r-uncommon{--rc:#2a7d1e;--rc-t:#23691a}.r-rare{--rc:#1a62c4;--rc-t:#1a56ab}.r-vrare,.r-epic{--rc:#8034c9;--rc-t:#6c2aad}.r-legendary{--rc:#b05c00;--rc-t:#8f4b00}.r-artifact{--rc:#c9281a;--rc-t:#ab2115}
 .slot[class*=r-]{color:var(--rc)}
-.slot.full .gi{color:var(--rc)}
-.atile{color:var(--rc)}
-.icos{background:color-mix(in srgb,var(--rc) 22%,#fff);border:1.5px solid var(--rc);color:var(--rc)}
-.fico{color:#c08a2a}
-.sp-abjuration{color:#3f8fe0}.sp-conjuration{color:#a35de0}.sp-divination{color:#2db3d6}.sp-enchantment{color:#e0559f}.sp-evocation{color:#e8602a}.sp-illusion{color:#8a76e0}.sp-necromancy{color:#5aa83a}.sp-transmutation{color:#e0a612}
+.slot.full{background:color-mix(in srgb,var(--rc) 20%,#fff);border-color:var(--rc)}
+.slot.full .rv{width:84%;height:84%}
+.slot.full .gi,.atile{color:var(--rc)}
+.atile{background:color-mix(in srgb,var(--rc) 20%,#fff);border:2px solid var(--rc)}
+.icos{background:color-mix(in srgb,var(--rc) 20%,#fff);border:1.5px solid var(--rc);color:var(--rc)}
+.rv,.atile img,.icos img{filter:drop-shadow(0 0 .6px #141414) drop-shadow(0 1px 0 rgba(20,20,20,.35))}
+.slot .slotico{opacity:1;filter:none}
+.slot:not(.full){background:#f1ede3}
+.fico{color:#a85400;background:color-mix(in srgb,currentColor 16%,#fff);border-color:currentColor}
+.fico.ab-str{color:#c22f1f}
+.fico.ab-dex{color:#1f7a3d}
+.fico.ab-con{color:#a34a00}
+.fico.ab-int{color:#1f5fc4}
+.fico.ab-wis{color:#0b7285}
+.fico.ab-cha{color:#a82a8c}
+.fico.at-passive{color:#1f5fc4}
+.fico.at-action{color:#c22f1f}
+.fico.at-bonus{color:#a85400}
+.fico.at-reaction{color:#7a35c2}
+.sp-abjuration,.fico:has(.sp-abjuration){color:#1f66c1}
+.sp-conjuration,.fico:has(.sp-conjuration){color:#8034c9}
+.sp-divination,.fico:has(.sp-divination){color:#0c7391}
+.sp-enchantment,.fico:has(.sp-enchantment){color:#bf2a7c}
+.sp-evocation,.fico:has(.sp-evocation){color:#c2410c}
+.sp-illusion,.fico:has(.sp-illusion){color:#5b46c9}
+.sp-necromancy,.fico:has(.sp-necromancy){color:#3a7d1c}
+.sp-transmutation,.fico:has(.sp-transmutation){color:#8f5f00}
 </style>
 </head>
 <body>
@@ -1194,7 +1216,12 @@ function ptile(p,cap){const u=picOf(p),f=u||clsArt(p);return `<div class="ptile$
 let GI=null;const giCache={};
 const gi=(n,cls='gi')=>GI?.icons?.[n]?`<svg class="${cls}" viewBox="0 0 512 512" aria-hidden="true">${GI.icons[n]}</svg>`:'';
 const giPick=(rules,text,fb)=>{const t=String(text||'').toLowerCase();if(giCache[t+fb]!==undefined)return giCache[t+fb];let r=fb;for(const [re,n] of rules||[]){if(new RegExp(re).test(t)){r=n;break}}return giCache[t+fb]=r};
-const artOf=it=>it&&SRD.art?(SRD.art[it.id]||SRD.art[it.ref]||SRD.artEn[String(it.en||'').toLowerCase()]||''):'';
+const ARTTH=[[/ยาฟื้น|ยารักษา|ฟื้นพลัง/,'potion of healing'],[/ขวานใหญ่/,'greataxe'],[/ค้อน/,'warhammer'],[/หน้าไม้/,'crossbow, light'],[/ธนู/,'longbow'],[/กระบองไม้|กระบอง/,'mace'],[/เรเพียร์|เรเปียร์/,'rapier'],[/ดาบสั้น/,'shortsword'],[/กริช|มีด/,'dagger'],[/ดาบ/,'longsword'],[/ไม้เท้า|ไม้พลอง/,'quarterstaff'],[/ลูกดอก/,'dart'],[/ขวาน/,'battleaxe'],
+ [/โซ่/,'chain mail'],[/เกล็ด/,'scale mail'],[/หนังปัก|หมุด/,'studded leather armor'],[/หนังสัตว์/,'hide armor'],[/เสื้อหนัง|เกราะหนัง/,'leather armor'],[/เสื้อคลุม|ชุดนัก/,'robes'],[/โล่/,'shield'],[/รองเท้า/,'boots of speed'],[/ถุงมือ/,'gloves of missile snaring'],[/หมวกปลายแหลม|ฮู้ด|^หมวก/,'hat of disguise'],[/ผ้าคลุม/,'cloak of protection'],
+ [/ลูกแก้ว/,'orb'],[/สร้อยศักดิ์สิทธิ์|เครื่องราง/,'amulet'],[/สัญลักษณ์|เครื่องหมาย/,'emblem'],[/หนังสือ|ตำรา/,'spellbook'],[/สะเดาะ/,"thieves' tools"],[/พิณ|ดนตรี/,'lute'],[/สมุนไพร/,'herbalism kit'],[/ชะแลง/,'crowbar'],[/เครื่องมือ/,"smith's tools"],[/แหวน/,'signet ring'],[/หมึก|ปากกา/,'ink pen'],[/ปลอมตัว/,'disguise kit'],[/ถุง/,'pouch']];
+const ARTTY={weapon:'longsword',armor:'leather armor',shield:'shield',helmet:'helm of telepathy',gloves:'gloves of missile snaring',boots:'boots of speed',cloak:'cloak of protection',amulet:'amulet',potion:'potion of healing',misc:'pouch'};
+const artGuess=it=>{const E=SRD.artEn||{},n=String(it.name||''),h=ARTTH.find(([re,k])=>re.test(n)&&E[k]);return h?E[h[1]]:it.type!=='misc'&&E[ARTTY[it.type]]||''};
+const artOf=it=>it&&SRD.art?(SRD.art[it.id]||SRD.art[it.ref]||SRD.artEn[String(it.en||'').toLowerCase()]||artGuess(it)):'';
 const artTile=(it,cls='atile')=>{const a=artOf(it);return `<div class="${cls} r-${esc(it.rarity||'common')}">${a?`<img src="${esc(a)}" alt="">`:itemIco(it)}</div>`};
 const itemIco=it=>it&&artOf(it)?`<img class="rv" src="${esc(artOf(it))}" alt="" loading="lazy">`:it?(GI?gi(giPick(GI.item,(it.en||'')+' '+it.name,GI.type[it.type]||'swap-bag'),'gi'):(ICON[it.type]||ICON.misc)):'';
 const spellIco=s=>gi(giPick(GI?.spell,s.n+' '+(s.dt||''),GI?.school?.[s.sch]||'sparkles'),'gi sp-'+(s.sch||'x'));
@@ -1700,7 +1727,7 @@ function skillTab(p){const pr=pb(p),cs=profSk(p),sv=CSAVE[p.cls]||[];
  return `<div class="col"><h3 style="font-size:16px">ทอยเซฟ (Saving Throw)</h3><p class="small">ใช้เมื่อ DM สั่งให้เซฟหลบผลร้าย เช่น เซฟ DEX หลบระเบิด · ● = ถนัด บวก proficiency ${sg(pr)}</p>
  <div class="abil">${ABK.map(k=>{const b=mod(p.abil[k])+(sv.includes(k)?pr:0);return `<div class="ab"><span>${sv.includes(k)?'● ':''}${ABS(k)}</span><b>${sg(b)}</b></div>`}).join('')}</div>
  <h3 style="font-size:16px;margin-top:16px">สกิล</h3><p class="small">ทอย d20 + ค่านี้ เมื่อ DM ให้เช็ก · ● = สกิลถนัดของอาชีพ · การสังเกตแบบไม่ทอย (Passive Perception) = ${10+mod(p.abil.wis)+(cs.includes('perception')?pr:0)}</p>
- <div class="skills">${Object.entries(SKILL).map(([k,[a,n,h]])=>{const b=mod(p.abil[a])+(cs.includes(k)?pr:0);return `<div class="sk"><span class="fico">${skillIco(k)}</span><b>${sg(b)}</b><div><span>${cs.includes(k)?'● ':''}${n}</span> <span class="small">(${ABS(a)})</span><div class="small">${h}</div></div></div>`}).join('')}</div></div>`}
+ <div class="skills">${Object.entries(SKILL).map(([k,[a,n,h]])=>{const b=mod(p.abil[a])+(cs.includes(k)?pr:0);return `<div class="sk"><span class="fico ab-${a}">${skillIco(k)}</span><b>${sg(b)}</b><div><span>${cs.includes(k)?'● ':''}${n}</span> <span class="small">(${ABS(a)})</span><div class="small">${h}</div></div></div>`}).join('')}</div></div>`}
 
 /* ---------- character builder (แบบ D&D Beyond) ---------- */
 const BG={
@@ -1962,7 +1989,7 @@ function featTab(p){const fs=feats(p).filter(f=>f.lv<=p.lvl),sl=slotsOf(p),ca=CA
  const all=ca?classSpells(p.cls,Math.max(0,maxL)).filter(s=>(lf===''||String(s.lv)===String(lf))&&(!q||s.n.toLowerCase().includes(q)||spName(s).includes(q))):[];const fav=new Set(p.spells||[]);
  const byLv={};all.sort((a,b)=>(fav.has(b.k)-fav.has(a.k))||a.lv-b.lv||spName(a).localeCompare(spName(b),'th')).forEach(x=>{(byLv[x.lv]=byLv[x.lv]||[]).push(x)});
  return `<div class="col"><div class="row"><h3 style="font-size:16px">ความสามารถของ${esc(CLASS[p.cls]?.n||'')} (เลเวล ${p.lvl})</h3><span class="small">กดวงกลมเมื่อใช้ · พักแล้วรีเซ็ตให้</span></div>
- ${subPanel(p)}<div class="feats">${fs.map(f=>{const n=fMax(p,f),u=Math.min(n,(p.used||{})[f.k]||0);return `<div class="feat"><div class="fhead"><span class="fico">${featIco(f)}</span><div><div class="row"><b>${esc(f.n)}</b><span class="tag">${f.at==='passive'&&fMax(p,f)?'กดใช้เอง (จำกัดครั้ง)':AT[f.at]}</span></div></div></div><p>${esc(f.t(p))}</p>${n?`<div class="small">ใช้ได้ ${n} ครั้ง ต่อ${f.r==='short'||(f.k==='insp'&&BARD_SHORT(p))?'พักสั้น':'พักยาว'}</div>${pips(n,u,'fpip',f.k)}`:''}</div>`}).join('')}
+ ${subPanel(p)}<div class="feats">${fs.map(f=>{const n=fMax(p,f),u=Math.min(n,(p.used||{})[f.k]||0);return `<div class="feat"><div class="fhead"><span class="fico at-${f.at||'passive'}">${featIco(f)}</span><div><div class="row"><b>${esc(f.n)}</b><span class="tag">${f.at==='passive'&&fMax(p,f)?'กดใช้เอง (จำกัดครั้ง)':AT[f.at]}</span></div></div></div><p>${esc(f.t(p))}</p>${n?`<div class="small">ใช้ได้ ${n} ครั้ง ต่อ${f.r==='short'||(f.k==='insp'&&BARD_SHORT(p))?'พักสั้น':'พักยาว'}</div>${pips(n,u,'fpip',f.k)}`:''}</div>`}).join('')}
  ${more.map(f=>{const tr=trGet('fe_'+f.k),nm=trGet('fen_'+f.k);return `<div class="feat"><div class="fhead"><span class="fico">${featIco({en:f.n,n:nm||''})}</span><div><div class="row"><b>${esc(f.n||nm)}</b><span class="tag">ได้ที่เลเวล ${f.lv}</span></div></div></div>${tr?`<p class="trd">${esc(tr)}</p>`:'<p class="small" style="opacity:.75">คำอธิบายภาษาไทยจะขึ้นหลังระบบแปลคลังเสร็จ</p>'}</div>`}).join('')}</div>
  ${beastHTML}${nextHTML}
  ${(p.feats||[]).length?`<h3 style="font-size:15px;margin-top:14px">ฟีต</h3><div class="feats">${p.feats.map(k=>{const f=FEATS.find(x=>x.k===k);return f?`<div class="feat"><div class="fhead"><span class="fico">${featIco({en:k,n:f.n})}</span><div><b>${esc(f.n)}</b></div></div><p>${esc(f.d)}</p></div>`:''}).join('')}</div>`:''}
