@@ -248,3 +248,14 @@ p,li,blockquote,dd{text-wrap:pretty}
 dl.kv{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:16px}
 dl.kv>dt{white-space:nowrap}dl.kv>dd{min-width:0;text-wrap:balance;overflow-wrap:anywhere}
 @media(max-width:640px){.gstat dl.kv{grid-template-columns:auto auto auto auto!important;column-gap:8px}.gstat dl.kv>dt{white-space:normal}}
+
+/* portrait upload v43 */
+.picbtn{display:block;position:relative;width:min(100%,300px);aspect-ratio:4/5;margin:0 auto;padding:0;border:2px dashed #8d8d86;border-radius:18px;overflow:hidden;background:var(--paper);cursor:pointer;color:#141414}
+.picbtn.has{border:2px solid #141414}
+.picbtn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12% 12% 22%;opacity:.55}
+.picbtn.has img{object-fit:cover;object-position:50% 18%;padding:0;opacity:1}
+.picl{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#141414;color:#fff;border-radius:99px;padding:10px 20px;font:600 15px var(--body);white-space:nowrap}
+.picn{text-align:center;margin:10px 0 0}
+.stry label{display:block;margin-top:12px}.stry textarea{min-height:84px;line-height:1.6}
+.pimg.up,.doll .stage img.up{object-fit:cover!important;object-position:50% 18%}
+@media(max-width:640px){.picbtn{width:min(78%,260px)}}
