@@ -231,3 +231,20 @@ p,li,blockquote,dd{text-wrap:pretty}
 .subcls{font-size:17px;margin:22px 0 4px}.subcls .small{margin-left:6px;font-weight:500}
 .subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 12px;align-items:start}
 .fhead .subic{width:42px;height:42px}.fhead .subic svg{width:28px;height:28px}
+
+/* saving throws + skills v39: icon | English name, ability, Thai one-liner | bonus */
+.skl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}
+.skr{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px 9px 10px;border:1.5px solid #cfcfca;border-radius:12px;background:#fff;color:#141414}
+.skr.on{border-color:#141414}
+.skr .fico{width:38px;height:38px}.skr .fico .gi{width:25px;height:25px}
+.skr .abk{display:grid;place-items:center;font-size:12px;font-weight:700}
+.skn{display:flex;flex-wrap:wrap;align-items:center;gap:0 7px;line-height:1.4}.skn b{font-size:15px}
+.skd{font-size:13px;line-height:1.55;color:#55554f;text-wrap:balance}
+.skb{font-size:20px;font-family:var(--display);min-width:1.8em;text-align:right}
+.pft{font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:99px;background:#141414;color:#fff}
+.skp{line-height:1.65}
+
+/* label/value tables: labels never squeeze into a one-letter column */
+dl.kv{grid-template-columns:max-content minmax(0,1fr)!important;column-gap:16px}
+dl.kv>dt{white-space:nowrap}dl.kv>dd{min-width:0;text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:640px){.gstat dl.kv{grid-template-columns:auto auto auto auto!important;column-gap:8px}.gstat dl.kv>dt{white-space:normal}}
