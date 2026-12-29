@@ -259,3 +259,10 @@ dl.kv>dt{white-space:nowrap}dl.kv>dd{min-width:0;text-wrap:balance;overflow-wrap
 .stry label{display:block;margin-top:12px}.stry textarea{min-height:84px;line-height:1.6}
 .pimg.up,.doll .stage img.up{object-fit:cover!important;object-position:50% 18%}
 @media(max-width:640px){.picbtn{width:min(78%,260px)}}
+
+/* empty equipment slots v45: quiet icon that sinks into the slot; worn items keep their own colour */
+.slot:not(.full) .slotico{display:grid;place-items:center;width:100%;height:100%;padding-bottom:12px;color:#c3bba6;opacity:1;filter:none;line-height:0}
+.slot:not(.full) .slotico svg{width:60%;height:auto;aspect-ratio:1;display:block}
+.slot:not(.full):has(.slotico){border-color:#cfc8b6}
+.slot:not(.full) .lb{color:#6f6857;font-weight:600;line-height:1.3;bottom:3px}
+@media(max-width:640px){.slot:not(.full) .slotico{padding-bottom:11px}.slot:not(.full) .slotico svg{width:56%}.slot:not(.full) .lb{font-size:10px;bottom:2px}}
