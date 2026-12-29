@@ -1027,7 +1027,7 @@ button.chip{min-width:44px!important;box-sizing:border-box}
 </head>
 <body>
 <header class="top">
-  <h1 class="brand" data-a="gohome" role="button" tabindex="0" title="กลับหน้าแรก (เมนู)" aria-label="กลับหน้าแรก"><img src="art/mascot.png" alt="" width="30" height="30"><span class="btxt">D&amp;D Legend Dungeon</span><svg class="homehint" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-6h5.6v6H21V10.2z"/></svg></h1>
+  <h1 class="brand" data-a="gohome" role="button" tabindex="0" title="กลับหน้าแรก เลือกห้อง" aria-label="กลับหน้าแรก"><img src="art/mascot.png" alt="" width="30" height="30"><span class="btxt">D&amp;D Legend Dungeon</span><svg class="homehint" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10.2V21h6.2v-6h5.6v6H21V10.2z"/></svg></h1>
   <span class="sync" id="sync" role="status" aria-live="polite"><i></i><span id="synct">กำลังเชื่อมต่อ…</span></span>
   <button class="helpbtn" data-a="help" aria-label="วิธีเล่น">วิธีเล่น</button>
   <div class="seg" id="seg" hidden>
@@ -1042,7 +1042,7 @@ button.chip{min-width:44px!important;box-sizing:border-box}
 {
 const st={items:[],monsters:[],npcs:[],chapters:[],players:[],meta:{},rooms:[],combats:[],metaMain:{},combatMain:{active:false}};
 let dmRoll={};let booted=false,db=null,user=null,sample=null,assets=null,refBusy=0,uid=null,owner=false,mode='player',tab='combat',loaded=new Set(),slow=false,blocked=false;
-let dmPV=false,trRT=null,pview='play',bulk=null,resub=null,dmSheet=null,mpQ='',mpN=1,conn={st:'wait',last:0,err:0},pw=0,prevCombat=null,prevScene=null,prevNotice=null,prevReveal=null;
+let dmPV=false,trRT=null,pview=(()=>{try{const h=sessionStorage.getItem('dnd-pick');sessionStorage.removeItem('dnd-pick');return h?'home':'play'}catch(e){return 'play'}})(),bulk=null,resub=null,dmSheet=null,mpQ='',mpN=1,conn={st:'wait',last:0,err:0},pw=0,prevCombat=null,prevScene=null,prevNotice=null,prevReveal=null;
 let draft=null,brush=null,talk=null,gen=null,genBusy=false,dbKind='monsters',dbEdit=null,invOpen=false,lvOpen=false,cuOpen=false,sel=null,cc=null,lu=null,rw=null,prep=null,invTab='gear',cSel=null,libTab='sp',stView=null,aiMode='scene',sbOpen=null,rolls=[],encDiff=1,encRes=null,dbSb=null;
 const kept={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2615,7 +2615,7 @@ const clr=id=>{delete kept[id];const e=document.getElementById(id);if(e)e.value=
 const saveCombat=()=>put(combatPath(),st.combat);
 
 /* ---------- actions ---------- */
-const A={gohome:()=>{pview='home';invOpen=false;lvOpen=false;cuOpen=false;helpOpen=false;shopOpen=null;mpOpen=false;spPickOpen=false;sel=null;dmSheet=null;dmPV=false;render()},
+const A={gohome:()=>{if(cc&&!armed('home','กดอีกครั้งเพื่อกลับหน้าแรก (ตัวละครที่สร้างค้างไว้จะหาย)'))return;location.href=location.origin+'/'},
  pview:v=>{pview=v;if(v==='play'&&hashRoom()&&hashRoom()!==(me()?.room||'main')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}render()},
  joinroom:r=>{mutMe(p=>{p.room=r;addLog(p,`${p.name} เข้าร่วมปาร์ตี้ ${roomName(r)}`,'drop')});pview='play';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}toast('เข้าร่วมปาร์ตี้แล้ว')},
  newhero:()=>{const p=me();if(!p)return;const {saved,room,log,outbox,got,id,...h}=clone(p);const doc={id:uid,saved:[{...h,at:Date.now()},...(p.saved||[])].slice(0,12),room:p.room||'main'};local('players',doc);cc=newCC();pview='play';render();put('players/'+uid,doc)},

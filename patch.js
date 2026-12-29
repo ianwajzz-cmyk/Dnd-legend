@@ -52,8 +52,6 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
 
 /* ---------- intro splash (fade) ---------- */
 (function(){
- try{ if(sessionStorage.getItem('twc_intro'))return; }catch(e){}
- try{ sessionStorage.setItem('twc_intro','1'); }catch(e){}
  var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  function go(){
   if(document.getElementById('twc-intro'))return;
@@ -61,29 +59,31 @@ document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.targe
   ov.setAttribute('style','position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:32px;background:#14110d;color:#F4F1EA;font-family:inherit;opacity:0;transition:opacity .9s ease;cursor:pointer');
   ov.innerHTML=''
    +'<div style="font-size:13px;letter-spacing:.42em;opacity:.7;text-transform:uppercase">The World Call</div>'
-   +'<div class="twc-l1" style="font-size:22px;font-weight:700;max-width:18em;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .8s ease .5s,transform .8s ease .5s">ในโลกนี้ คุณไม่จำเป็นต้องฆ่าทุกสิ่ง</div>'
+   +'<div class="twc-l1" style="font-size:clamp(17px,5.2vw,26px);font-weight:700;white-space:nowrap;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity .8s ease .5s,transform .8s ease .5s">ในโลกนี้ คุณไม่จำเป็นต้องฆ่าทุกสิ่ง</div>'
    +'<div class="twc-l2" style="font-size:16px;opacity:0;transform:translateY(8px);transition:opacity .8s ease 1.3s,transform .8s ease 1.3s;color:#D8CDB6">บางครั้ง… การพูดคุยก็คือทางออก</div>'
-   +'<div class="twc-l3" style="font-size:12px;letter-spacing:.1em;opacity:0;transition:opacity .8s ease 2.2s;margin-top:10px;color:#8a8577">แตะเพื่อเริ่ม</div>';
+   +'<div class="twc-l3" style="font-size:12px;letter-spacing:.1em;opacity:0;transition:opacity .8s ease 2.2s;margin-top:10px;color:#8a8577">แตะเพื่อไปต่อ</div>';
   document.body.appendChild(ov);
-  var step=1,tm=null;
-  /* second card: table manners */
-  function manners(){ if(step!==1)return; step=2; clearTimeout(tm);
-   var kids=[].slice.call(ov.children); kids.forEach(function(k){k.style.transition='opacity .6s ease';k.style.opacity='0'});
+  var tm=null;
+  /* red cards after the opening line: manners, then roleplay. Shown on every page load */
+  var RED='line-height:1.3;font-weight:800;color:#FF4B3A;white-space:nowrap',CARDS=[
+   ['ก่อนเริ่มเล่น','<span style="font-size:clamp(30px,10vw,76px)">เคารพผู้เล่นคนอื่น</span><br><span style="font-size:clamp(48px,16vw,110px)">ฟัง DM</span>','ให้เพื่อนพูดจบก่อน<br>ไม่เล่นแทนกัน<br>DM ตัดสินแล้ว เล่นต่อเลย','แตะเพื่อไปต่อ'],
+   ['เกมนี้คือเกมโรลเพลย์','<span style="font-size:clamp(48px,16vw,110px)">สวมบทบาท</span>','คิด พูด และตัดสินใจ<br>แบบตัวละครของคุณ','แตะเพื่อเริ่ม']];
+  var at=-1,busy=false;
+  function next(){ if(busy||done)return; clearTimeout(tm); if(at>=CARDS.length-1)return close(); at++; busy=true; var c=CARDS[at];
+   [].slice.call(ov.children).forEach(function(k){k.style.transition='opacity .6s ease';k.style.opacity='0'});
    setTimeout(function(){
     ov.innerHTML='<div class="twc-m" style="opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease;display:grid;gap:14px;justify-items:center">'
-     +'<div style="font-size:15px;color:#D8CDB6;font-weight:600">ก่อนเริ่มเล่น</div>'
-     +'<div style="line-height:1.3;font-weight:800;color:#FF4B3A;white-space:nowrap"><span style="font-size:clamp(30px,10vw,76px)">เคารพผู้เล่นคนอื่น</span><br><span style="font-size:clamp(48px,16vw,110px)">ฟัง DM</span></div>'
-     +'<div style="font-size:17px;line-height:1.8;color:#F4F1EA;max-width:22em">ให้เพื่อนพูดจบก่อน<br>ไม่เล่นแทนกัน<br>DM ตัดสินแล้ว เล่นต่อเลย</div>'
-     +'<div style="font-size:13px;color:#a39d8f;margin-top:8px">แตะเพื่อเริ่ม</div></div>';
+     +'<div style="font-size:15px;color:#D8CDB6;font-weight:600">'+c[0]+'</div><div style="'+RED+'">'+c[1]+'</div>'
+     +'<div style="font-size:17px;line-height:1.8;color:#F4F1EA;max-width:22em">'+c[2]+'</div>'
+     +'<div style="font-size:13px;color:#a39d8f;margin-top:8px">'+c[3]+'</div></div>';
     var m=ov.querySelector('.twc-m'); if(rm)m.style.transition='none'; void m.offsetWidth; m.style.opacity='1'; m.style.transform='none';
-    step=3; tm=setTimeout(close,6500);
+    busy=false; tm=setTimeout(next,at?5000:6500);
    },rm?0:620); }
-  function next(){ if(step===1)manners(); else if(step===3)close(); }
   var done=false;
   function close(){ if(done)return; done=true; clearTimeout(tm); ov.style.opacity='0'; setTimeout(function(){ if(ov.parentNode)ov.parentNode.removeChild(ov); },950); }
-  if(rm){ ov.style.transition='none'; ov.style.opacity='1'; ['twc-l1','twc-l2','twc-l3'].forEach(function(c){var el=ov.querySelector('.'+c);if(el){el.style.transition='none';el.style.opacity='1';el.style.transform='none';}}); tm=setTimeout(manners,2600); }
-  else { requestAnimationFrame(function(){ ov.style.opacity='1'; var l1=ov.querySelector('.twc-l1'),l2=ov.querySelector('.twc-l2'),l3=ov.querySelector('.twc-l3'); if(l1){l1.style.opacity='1';l1.style.transform='none';} if(l2){l2.style.opacity='1';l2.style.transform='none';} if(l3){l3.style.opacity='1';} }); tm=setTimeout(manners,4600); }
-  ov.addEventListener('click',next);
+  if(rm){ ov.style.transition='none'; ov.style.opacity='1'; ['twc-l1','twc-l2','twc-l3'].forEach(function(c){var el=ov.querySelector('.'+c);if(el){el.style.transition='none';el.style.opacity='1';el.style.transform='none';}}); tm=setTimeout(next,2600); }
+  else { requestAnimationFrame(function(){ ov.style.opacity='1'; var l1=ov.querySelector('.twc-l1'),l2=ov.querySelector('.twc-l2'),l3=ov.querySelector('.twc-l3'); if(l1){l1.style.opacity='1';l1.style.transform='none';} if(l2){l2.style.opacity='1';l2.style.transform='none';} if(l3){l3.style.opacity='1';} }); tm=setTimeout(next,4600); }
+  ov.addEventListener('click',function(){next()});
  }
  if(document.body)go(); else document.addEventListener('DOMContentLoaded',go);
 })();

@@ -41,7 +41,7 @@ input:focus{background:var(--card);outline:3px solid var(--ink);outline-offset:2
 details.ret summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}details.ret[open] summary{margin-bottom:4px}
 .foot{color:var(--ink-2);font-size:13px;text-align:center;margin-top:18px}[hidden]{display:none!important}
 @media(max-width:430px){body{padding:20px 14px}h1{font-size:26px;line-height:1.15}.sub{font-size:14px;margin-bottom:16px}.card{padding:16px}.btn{min-height:50px;line-height:46px}.hero{margin-top:100px}.hero .peek{width:92px;height:92px;top:-94px;right:14px}.big{font-size:36px}.code{font-size:21px;letter-spacing:.28em}h2{font-size:17px}}
-</style></head><body><main>
+.sub,.foot,.hint{text-wrap:balance}</style></head><body><main>
 <h1>D&amp;D and Friends</h1>
 <p class="sub">ตัวช่วยเล่น D&amp;D 5e ที่โต๊ะ ทุกจอซิงก์กันสด ไม่ต้องสมัครสมาชิก</p>
 
@@ -71,7 +71,7 @@ const U='https://qdllpxoywrkrihrzwxmz.supabase.co',K='sb_publishable_-l-7WUWcb13
 const rpc=async(f,b)=>{const r=await fetch(U+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error(j&&j.message||'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง');return j};
 const rooms=()=>{try{return JSON.parse(localStorage.getItem('dnd-rooms')||'[]')}catch(e){return[]}};
 const remember=(c,n,dm)=>{const a=rooms().filter(x=>x.c!==c);const old=rooms().find(x=>x.c===c)||{};a.unshift({c,n:n||old.n||'',dm:dm||old.dm||false,at:Date.now()});localStorage.setItem('dnd-rooms',JSON.stringify(a.slice(0,8)))};
-const go=c=>{location.href=location.origin+'/play.html?w='+c};
+const go=c=>{try{sessionStorage.setItem('dnd-pick','1')}catch(e){}location.href=location.origin+'/play.html?w='+c};
 const link=c=>location.origin+'/?w='+c;
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$('tp').hidden=b.dataset.t!=='p';$('td').hidden=b.dataset.t!=='d';$('made').hidden=true});
 // recent rooms
