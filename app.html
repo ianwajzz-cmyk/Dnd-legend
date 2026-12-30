@@ -1206,7 +1206,7 @@ function model(L,rk,eq){L=L||{};eq=visEq(L,eq||{});const R=RACE[rk]||RACE.human,
 const modelSVG=(p,vb='0 -10 200 310')=>`<svg viewBox="${vb}" role="img" aria-label="โมเดลตัวละคร">${model(p.look,p.race,p.eq)}</svg>`;
 
 const ART_HAVE=new Set('race-human race-elf race-dwarf race-halfling race-tiefling race-dragonborn race-gnome race-halfelf race-halforc race-goliath race-birdfolk race-aasimar race-orc race-catfolk class-fighter class-barbarian class-paladin class-ranger class-rogue class-wizard class-monk class-cleric class-druid class-bard class-sorcerer class-warlock'.split(' '));
-const ART=(kind,k)=>ART_HAVE.has(kind+'-'+k)?'https://cdn.jsdelivr.net/gh/ianwajzz-cmyk/dnd-legend@cac192ab799265efc5476316e857c20ab03775dc/art/'+kind+'-'+k+'.svg':'';
+const ART=(kind,k)=>ART_HAVE.has(kind+'-'+k)||kind==='bg'&&/^(acolyte|criminal|folkhero|noble|sage|soldier|outlander|entertainer|urchin|hermit|charlatan|artisan)$/.test(k)?'art/c2-'+kind+'-'+k+'.jpg':'';
 /* รูปที่ผู้เล่นอัปโหลดอยู่ใน storage ของแอปเอง */
 const upPic=u=>{const b=(window.DND_CFG?.url||'')+'/storage/v1/object/public/assets/';return typeof u==='string'&&b.length>50&&u.startsWith(b)&&/^[A-Z0-9]{6}\/[\w-]+\.(jpe?g|png|webp)$/i.test(u.slice(b.length))};
 const okPic=u=>typeof u==='string'&&(upPic(u)||/^\/_blob\/[\w.-]+$/.test(u)||/^art\/[\w-]+\.jpg$/.test(u)||/^https:\/\/cdn\.jsdelivr\.net\/gh\/ianwajzz-cmyk\/dnd-legend@[0-9a-f]{40}\/art\/[\w-]+\.svg$/.test(u)||(!!window.CLASS_SVG&&Object.values(CLASS_SVG).includes(u)));
